@@ -1,14 +1,60 @@
-# Pinform · AI-assisted connector CAD
+# Pinform: natural-language CAD studio
 
-Turn a written connector requirement into an inspectable STEP assembly. A local **Qwen3.5 4B** model extracts dimensions. Python checks the proposal against engineering rules, builds independent solids in CadQuery and reopens the exported assembly in OpenCascade.
+**Describe a connector in plain language and get a checked 3D part in your browser, ready to export as STEP.
+When it can't meet part of the request, it is designed to stop or warn you, not to ignore it.**
 
-> Arrange fourteen terminals in two parallel rows on 2.00 mm centers, with no keyway.
+AI can turn a sentence into a convincing 3D part that quietly ignores half of what you asked for. In Pinform
+the AI only reads the request. Ordinary code accounts for each requirement, checks the engineering limits, draws the
+part and verifies the saved file. The AI can be **Qwen3.5 4B**, running on your own computer, or **Claude Opus 5.6**.
 
 ![Pinform showing a 16-pin shrouded header generated with Qwen](examples/studio.png)
 
-[Live model trace](examples/trace.png) · [STEP assembly](examples/Qwen-16.step) · [JSON record](examples/Qwen-16.json) · [Benchmark](evals/README.md) · [Demonstration guide](PORTFOLIO.md)
+This is a prototype for one connector type: vertical, shrouded pin headers. All reference sheets and test requests are synthetic.
 
-**Measured results** · The Qwen pipeline matched 32/32 development cases and 7/8 fresh spot checks, compared with 5/8 for rules on the spot checks. The 18 valid development cases produced STEP assemblies in a median 3.51 seconds including verification. All cases use synthetic data. [See the failure analysis](evals/README.md).
+## Architecture
+
+![Architecture: Pinform finds reference sheets, Qwen or Claude reads the request, and code accounts for every requirement, fills gaps from the sheets, checks engineering limits, builds the part and verifies the saved file. A failed check stops the build and says why. In the example, a 16-pin header has four values read, three defaults added and all checks passed.](docs/architecture.svg)
+
+The example is a [saved run](examples/Qwen-16.json) with its [STEP file](examples/Qwen-16.step) and [model trace](examples/trace.png).
+
+### What gets caught
+
+| Request | What happens |
+|---|---|
+| "Housing 12 mm tall" | Stops. This part has no height setting, so building it anyway would ignore the request. |
+| 9 pins in two rows | Stops. The rows would be uneven. |
+| 2.54 mm pitch with a 0.8 mm hole | Stops. A 0.64 mm square pin is 0.91 mm across its corners and needs clearance. |
+| The AI reports a size that isn't in the request | Stops. The value was invented. |
+| An unfamiliar word, such as "hooks" | Builds, and lists the word as "not used" so a person can judge. |
+
+### Where each step lives
+
+| Step | File | Uses |
+|---|---|---|
+| 1. Find the reference sheets | [`knowledge.py`](pinform/knowledge.py) | BM25 keyword ranking |
+| 2. Read the request | [`ollama.py`](pinform/ollama.py), [`claude.py`](pinform/claude.py) | Qwen through Ollama, or Claude, with structured outputs |
+| 3. Account for every requirement | [`coverage.py`](pinform/coverage.py), [`design.py`](pinform/design.py) | Separate rule parser |
+| 4 and 5. Fill gaps, check limits | [`design.py`](pinform/design.py) | Reference values, engineering rules |
+| 6 and 7. Build and verify | [`cad.py`](pinform/cad.py) | CadQuery, OpenCascade |
+| Web app and history | [`api.py`](pinform/api.py), [`web/`](web/src) | FastAPI, React, three.js |
+
+## Results
+
+**Which engine reads requests best?** Correct outcomes, meaning a right part or a right refusal:
+
+| Test | Claude | Qwen | Rules alone |
+|---|---|---|---|
+| 80 requests, first run | 74 | 69 | 61 |
+| Same 80 answers, after improving the checks | 78 | 75 | 64 |
+| 14 new requests | 14 | 12 | 9 |
+
+**Do the checks help?** On 26 requests written to probe for ignored requirements, Qwen built 9 wrong parts without a
+warning before the checks were added. Afterwards it built none without a warning. Two wrong parts were still built, both with one.
+
+Claude cost about 0.9 cents a request. Qwen has no API charge, and took a median 3.5 seconds per finished, verified part on an
+Apple M4 Pro. The tests are small and synthetic, and most
+requests were used while improving the system, so they don't establish an accuracy rate.
+[Full results and failures](evals/README.md) · [Demonstration guide](PORTFOLIO.md)
 
 ## Run the demo
 
@@ -34,18 +80,7 @@ python -m pip install -r requirements.txt
 python -m uvicorn pinform.api:app --host 127.0.0.1 --port 8175
 ```
 
-### Call the API
-
-The [interactive API](http://127.0.0.1:8175/docs) also supports revision history, review notes and STEP, STL and JSON downloads.
-
-```sh
-curl -sS http://127.0.0.1:8175/api/designs \
-  -H 'Content-Type: application/json' \
-  -d '{"mode":"ollama","prompt":"Arrange fourteen terminals in two parallel rows on 2.00 mm centers, with no keyway."}' \
-  | python -c 'import json,sys; d=json.load(sys.stdin); print(d.get("usage"),d.get("spec",d.get("detail")))'
-```
-
-### What the system models
+## What it can model
 
 One family of vertical, through-hole, shrouded male headers. Choose one or two rows, 2–20 contacts per row, square pins, 1.27 / 2.00 / 2.54 mm pitch and an optional center keyway. The series sheets supply stock width, drill, wall and tail defaults. Housing heights and feature proportions are coded design choices. All tolerances and reference sheets in this repo are synthetic.
 
@@ -59,25 +94,8 @@ One family of vertical, through-hole, shrouded male headers. Choose one or two r
 
 Use rows × columns and label each dimension. Bare unitless named dimensions are interpreted in mm. Missing row count defaults to two. New text clears pending manual edits. Changing pitch in the editor resets series-dependent fields. The JSON export records the original brief, explicit overrides and defaulted fields.
 
-## Architecture
-
-```mermaid
-flowchart LR
-    library[Scoped PDF / text sources] --> retrieval[BM25 retrieval]
-    brief[Design brief] --> retrieval
-    retrieval --> model[Qwen local or Claude opt-in]
-    brief --> rules[Local extraction]
-    model --> spec[Typed parameters]
-    rules --> spec
-    rules --> gate
-    library --> spec
-    spec --> gate[Constraints]
-    gate --> cad[CadQuery feature assembly]
-    cad --> test[Solid and STEP checks]
-    test --> store[Revision store]
-    store --> view[Three.js review]
-    view --> feedback[Reviewed test cases]
-```
+<details>
+<summary><b>Technical details of each step</b></summary>
 
 - [Source ingestion](pinform/knowledge.py) reads administrator-selected Markdown, text or text-based PDF pages. It chunks paragraphs, hashes each file and ranks terms with BM25. Scanned PDFs need OCR upstream. Keyword retrieval supplies candidate context. Canonical document IDs then select the applicable series and rule sheets. Keep the series sheet's five decimal mm values in the documented order. The housing and QA limits are implemented in Python and must be reviewed alongside rule changes.
 - [Interpretation](pinform/design.py) supports offline patterns or an opt-in schema-constrained LLM. [Qwen](pinform/ollama.py) uses [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs) with a Pydantic schema. It receives retrieved pitch equivalences. The resolver supplies nominal hole, wall and tail values after extraction. Python expands numeric grids into labeled fields and converts mils to mm. It multiplies row and column counts and checks the proposal against the original text. The deterministic guard rejects conflicts in recognized fields. The model can propose values only. Python chooses the allowed CAD operations. [Coverage checks](pinform/coverage.py) stop the build when a number or a known unsupported feature is left over, or when the model proposes a dimension the brief does not name. Other unfamiliar words do not stop the build. They are listed in the app as “not used”. Compare the brief against the resulting parameters.
@@ -91,7 +109,20 @@ With a 0.64 mm square pin, the diagonal is about 0.9051 mm. A 1.10 mm finished h
 
 This is an early concept model. There is no modeled mating socket or drilled board, tolerance stack, material specification, retention feature analysis, current rating, creepage check or tooling approval. An engineer must determine fitness for use.
 
-## Evaluation
+</details>
+
+## Call the API
+
+The [interactive API](http://127.0.0.1:8175/docs) also supports revision history, review notes and STEP, STL and JSON downloads.
+
+```sh
+curl -sS http://127.0.0.1:8175/api/designs \
+  -H 'Content-Type: application/json' \
+  -d '{"mode":"ollama","prompt":"Arrange fourteen terminals in two parallel rows on 2.00 mm centers, with no keyway."}' \
+  | python -c 'import json,sys; d=json.load(sys.stdin); print(d.get("usage"),d.get("spec",d.get("detail")))'
+```
+
+## Run the evaluation
 
 [Compare the measured runs and failure examples](evals/README.md). The local model was exercised through Ollama on an Apple M4 Pro. The GitHub workflow builds the web client and runs deterministic tests without a model or API key.
 
@@ -131,7 +162,8 @@ The [adapter](pinform/claude.py) uses structured outputs at low effort. If Claud
 PINFORM_CLAUDE=1 python -m pinform.evaluate --mode claude --cad --out .pinform/claude.json
 ```
 
-## Optional OpenAI adapter
+<details>
+<summary><b>Optional OpenAI adapter</b></summary>
 
 Set `OPENAI_API_KEY` through your environment or secret manager and set `PINFORM_REMOTE=1` before launch. Select OpenAI in the engine menu to send a brief and retrieved public chunks to OpenAI. Use only authorized inputs. The server uses [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) with a Pydantic schema. `PINFORM_MODEL` defaults to `gpt-4.1-mini`. Choose a compatible model available to your account. Unit tests use mocked providers. The published live evaluations use Qwen and Claude. The OpenAI adapter has no live evaluation here.
 
@@ -141,6 +173,8 @@ PINFORM_REMOTE=1 python -m pinform.evaluate --mode openai --cad --out model-repo
 ```
 
 Set `INPUT_USD_M` and `OUTPUT_USD_M` to the applicable USD rates per million tokens for simple estimates. Missing rates produce an unknown cost. The evaluator retains token counts for parsed responses, including subsequent guard rejections. Provider billing can include failed or rejected runs and different cached token rates. Reconcile invoices before reporting spend.
+
+</details>
 
 ## Data and deployment boundary
 
@@ -154,3 +188,8 @@ The included Dockerfile builds the UI and runs one non-root service. The CI work
 docker build -t pinform .
 docker run --rm -p 127.0.0.1:8175:8175 -v pinform-data:/data pinform
 ```
+
+## Related projects
+
+- [Datasheet-to-CAD](https://github.com/dikubab/datasheet-to-cad) builds a part from a PDF datasheet and asks an engineer when pages disagree.
+- [Text-to-CAD](https://github.com/dikubab/text-to-cad) is the small first version of this idea.
