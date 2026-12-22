@@ -99,6 +99,7 @@ function App() {
   const [more, setMore] = useState(false),
     [full, setFull] = useState(false),
     [ollama, setOllama] = useState(false),
+    [claude, setClaude] = useState(false),
     [remote, setRemote] = useState(false),
     [mode, setMode] = useState("local");
   const [history, setHistory] = useState<Model[]>([]),
@@ -121,6 +122,7 @@ function App() {
         load(r.design);
         setRemote(r.remote);
         setOllama(r.ollama);
+        setClaude(r.claude);
         if (r.ollama && r.design.mode === "ollama") setMode("ollama");
       })
       .catch((e) => setError(String(e)))
@@ -341,7 +343,7 @@ function App() {
                 generate();
             }}
           />
-          {(ollama || remote) && (
+          {(ollama || claude || remote) && (
             <label className="extractor">
               <Cpu />{" "}
               <select
@@ -354,10 +356,18 @@ function App() {
                 {ollama && (
                   <option value="ollama">Qwen3.5 4B · Local LLM</option>
                 )}
+                {claude && (
+                  <option value="claude">Claude Opus 5.6 · Cloud</option>
+                )}
                 {remote && <option value="openai">OpenAI · Cloud</option>}
               </select>
               <ChevronDown />
             </label>
+          )}
+          {mode === "claude" && (
+            <p className="remote">
+              Generating sends this brief to Anthropic and uses your API credit.
+            </p>
           )}
           {mode === "openai" && (
             <p>Generating sends the brief and public references to OpenAI.</p>
@@ -378,6 +388,13 @@ function App() {
             <div className="error" role="alert">
               {error}
               <button onClick={() => load(m)}>Restore {rev(m.rev)}</button>
+            </div>
+          )}
+          {!error && !busy && !!m.unused?.length && (
+            <div className="error" role="status">
+              Not used in {rev(m.rev)}:{" "}
+              {m.unused.map((word) => `“${word}”`).join(", ")}. Check that
+              nothing important was missed.
             </div>
           )}
         </section>
@@ -551,8 +568,10 @@ function App() {
                 </div>
                 {more && (
                   <p>
-                    Nominal concept checks only. Verify tolerances, retention
-                    and electrical performance before prototyping.
+                    These checks cover the solid, not whether the brief was
+                    understood. Compare the parameters with your request, and
+                    verify tolerances, retention and electrical performance
+                    before prototyping.
                   </p>
                 )}
               </>
@@ -607,7 +626,8 @@ function App() {
                   <div>
                     <strong>
                       {m.usage.model} · {m.interpretation_ms} ms{" "}
-                      {m.mode === "ollama" && "· Guard passed"}
+                      {(m.mode === "ollama" || m.mode === "claude") &&
+                        "· Guard passed"}
                     </strong>
                     <p>
                       {m.usage.input} input / {m.usage.output} output tokens ·{" "}
@@ -731,9 +751,11 @@ function App() {
                       {date(item.created)} ·{" "}
                       {item.mode === "ollama"
                         ? "Qwen3.5"
-                        : item.mode === "openai"
-                          ? "OpenAI"
-                          : "Rules"}{" "}
+                        : item.mode === "claude"
+                          ? "Claude"
+                          : item.mode === "openai"
+                            ? "OpenAI"
+                            : "Rules"}{" "}
                       · {item.reviews.at(-1)?.decision || "Unreviewed"}
                     </small>
                   </span>
@@ -787,7 +809,8 @@ function App() {
                 </p>
                 <p>
                   For the local LLM, run Ollama with qwen3.5:4b and choose it
-                  under the brief. The initial sample uses rules. Run details
+                  under the brief. Claude is off until the app starts with
+                  PINFORM_CLAUDE=1. The initial sample uses rules. Run details
                   shows what generated the current revision. All designs require
                   engineering review.
                 </p>

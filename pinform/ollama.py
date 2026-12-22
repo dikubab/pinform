@@ -4,6 +4,7 @@ import json
 import re
 import time
 import httpx
+from .coverage import MENTION, keying
 from .design import Extraction, Issue
 
 BASE = "http://127.0.0.1:11434/api"
@@ -51,14 +52,17 @@ def model_brief(prompt):
     )
 
 
-def infer(prompt, evidence):
+def pitch_references(evidence):
     # Only send the pitch crosswalk to the extractor. Wall and drill defaults
     # belong in the validated resolver, separate from the user's brief.
-    refs = "\n".join(
+    return "\n".join(
         m.group(0)
         for doc in evidence
         if (m := re.search(r"Use for [0-9.]+ mm pitch[^.]*headers", doc["text"]))
     )
+
+
+def infer(prompt, evidence):
     payload = dict(
         model=MODEL,
         stream=False,
@@ -68,7 +72,7 @@ def infer(prompt, evidence):
             dict(
                 role="user",
                 content="REFERENCES (do not extract):\n"
-                + refs
+                + pitch_references(evidence)
                 + "\n\nBRIEF: "
                 + json.dumps(model_brief(prompt), ensure_ascii=False),
             ),
@@ -111,9 +115,11 @@ def infer(prompt, evidence):
 
 def normalize(fields, prompt):
     values = fields.model_dump(exclude={"pins_per_row", "key_phrase"})
-    key_mention = re.search(
-        r"\b(?:key(?:ed|way|less|ing)?|unkeyed|notch)\b", prompt, re.I
-    )
+    note = fields.clarification
+    if note and len(note.split()) <= 4 and keying(note) == fields.keyed is not None:
+        # “no keyway” repeats the answer. It is not a question for the user.
+        values["clarification"] = None
+    key_mention = MENTION.search(prompt)
     if not key_mention:
         values["keyed"] = None
     elif fields.keyed is None:

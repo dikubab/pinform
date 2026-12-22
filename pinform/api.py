@@ -32,7 +32,7 @@ demo = "Design a 16-pin shrouded PCB header with two rows, 2.54 mm pitch, and a 
 
 class Brief(BaseModel):
     prompt: str = Field(min_length=3, max_length=1600)
-    mode: Literal["local", "openai", "ollama"] = "local"
+    mode: Literal["local", "openai", "ollama", "claude"] = "local"
     overrides: dict[str, int | float | bool] = Field(default_factory=dict)
     parent: int | None = None
 
@@ -40,6 +40,11 @@ class Brief(BaseModel):
 class Review(BaseModel):
     decision: Literal["Ready for prototype", "Changes requested", "In review"]
     note: str = Field(max_length=1500)
+
+
+def claude_enabled():
+    # Off by default: this sends briefs to Anthropic and spends API credit.
+    return scope == "public" and os.getenv("PINFORM_CLAUDE") == "1"
 
 
 def now():
@@ -85,6 +90,8 @@ async def on_issue(request, exc):
 def generate(brief: Brief):
     if brief.mode == "ollama" and scope != "public":
         raise HTTPException(403, "Model access disabled for lab scope.")
+    if brief.mode == "claude" and not claude_enabled():
+        raise HTTPException(403, "Claude is off. Start with PINFORM_CLAUDE=1.")
     if brief.mode == "openai" and (
         scope != "public" or os.getenv("PINFORM_REMOTE") != "1"
     ):
@@ -121,6 +128,7 @@ def start():
         return dict(
             design=get(ids[0]) if ids else generate(Brief(prompt=demo)),
             ollama=scope == "public",
+            claude=claude_enabled(),
             remote=bool(
                 scope == "public"
                 and os.getenv("PINFORM_REMOTE") == "1"

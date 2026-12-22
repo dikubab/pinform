@@ -1,0 +1,123 @@
+{
+  "mode": "local",
+  "started_utc": "2026-12-22T21:38:03.418705+00:00",
+  "cad_enabled": false,
+  "valid_matches": 0,
+  "valid_cases": 6,
+  "expected_rejections": 0,
+  "invalid_cases": 0,
+  "false_accepts": 0,
+  "provider_failures": 0,
+  "guarded": 0,
+  "structured_responses": 0,
+  "inference_median_ms": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd": 0,
+  "total": 6,
+  "passed": 0,
+  "retrieval_hits": 0,
+  "retrieval_queries": 0,
+  "cad_builds": 0,
+  "cad_median_ms": null,
+  "cad_p95_ms": null,
+  "cases": [
+    {
+      "prompt": "Arrange fourteen terminals in two parallel rows on 2.00 mm centers, with no keyway.",
+      "expected": {
+        "pins": 14,
+        "rows": 2,
+        "pitch": 2,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "stage": "interpretation",
+      "detail": "How many pins? Try \u201c2 \u00d7 8\u201d or \u201c16 pins in two rows\u201d.",
+      "match": false,
+      "elapsed_ms": 2.45
+    },
+    {
+      "prompt": "Place a dozen terminals in a single line at 2.54 mm pitch.",
+      "expected": {
+        "pins": 12,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "stage": "interpretation",
+      "detail": "How many pins? Try \u201c2 \u00d7 8\u201d or \u201c16 pins in two rows\u201d.",
+      "match": false,
+      "elapsed_ms": 0.13
+    },
+    {
+      "prompt": "Use two rows, each carrying five terminals. Leave out the polarization notch. Pitch is 2 mm.",
+      "expected": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "stage": "interpretation",
+      "detail": "Name each dimension, for example \u201c2.54 mm pitch\u201d.",
+      "match": false,
+      "elapsed_ms": 0.11
+    },
+    {
+      "prompt": "I need eighteen electrical connections split evenly between two rows at 100 mil pitch.",
+      "expected": {
+        "pins": 18,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "stage": "interpretation",
+      "detail": "How many pins? Try \u201c2 \u00d7 8\u201d or \u201c16 pins in two rows\u201d.",
+      "match": false,
+      "elapsed_ms": 0.11
+    },
+    {
+      "prompt": "Eight terminals in a single line, spaced 1.27 mm apart, with 2.5 mm solder tails.",
+      "expected": {
+        "pins": 8,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": 0.7,
+        "tail": 2.5,
+        "hole": 0.75,
+        "keyed": true
+      },
+      "stage": "interpretation",
+      "detail": "Name each dimension, for example \u201c2.54 mm pitch\u201d.",
+      "match": false,
+      "elapsed_ms": 0.14
+    },
+    {
+      "prompt": "Make a header with 14 terminals across two rows and a centered keyway. Pitch 2.54 mm.",
+      "expected": {
+        "pins": 14,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "stage": "interpretation",
+      "detail": "How many pins? Try \u201c2 \u00d7 8\u201d or \u201c16 pins in two rows\u201d.",
+      "match": false,
+      "elapsed_ms": 0.18
+    }
+  ],
+  "cases_sha256": "4ed1cea163f12ae71ddae812a07f09fcf212d7ad11f6f1fdf542cc07001767b5"
+}

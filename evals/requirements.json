@@ -1,0 +1,90 @@
+[
+  {
+    "prompt": "I need a 20 pin shrouded header, two rows, 2.54 mm pitch, not keyed.",
+    "want": {
+      "pins": 20,
+      "rows": 2,
+      "pitch": 2.54,
+      "keyed": false
+    }
+  },
+  {
+    "prompt": "Dual row 12 pin header, 2.00 mm pitch, with no polarizing key.",
+    "want": {
+      "pins": 12,
+      "rows": 2,
+      "pitch": 2,
+      "keyed": false
+    }
+  },
+  {
+    "prompt": "A 2x5 header at 1.27 mm pitch, keyed, 3 mm solder tails.",
+    "want": {
+      "pins": 10,
+      "rows": 2,
+      "pitch": 1.27,
+      "keyed": true,
+      "tail": 3
+    }
+  },
+  {
+    "prompt": "Single row header with 9 pins, 100 mil pitch and a 1.2 mm hole.",
+    "want": {
+      "pins": 9,
+      "rows": 1,
+      "pitch": 2.54,
+      "hole": 1.2
+    }
+  },
+  {
+    "prompt": "Two rows of 13 contacts, 2.54 mm pitch, 1.2 mm wall thickness, center keyway.",
+    "want": {
+      "pins": 26,
+      "rows": 2,
+      "pitch": 2.54,
+      "wall": 1.2,
+      "keyed": true
+    }
+  },
+  {
+    "prompt": "Please make a one-row, six-position vertical header on 2 mm spacing. Leave the key out.",
+    "want": {
+      "pins": 6,
+      "rows": 1,
+      "pitch": 2,
+      "keyed": false
+    }
+  },
+  {
+    "prompt": "16 pins in two rows, 2.54 mm pitch, housing 12 mm tall.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "16 pins in two rows, 2.54 mm pitch, with pins 1.0 mm square.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "16 pin header with 2 rows, 2.54 mm pitch, rated for 10 amps, and mounting ears.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "Three rows of 8 pins at 2.54 mm pitch.",
+    "error": "constraints"
+  },
+  {
+    "prompt": "A 16 pin right angle header, two rows, 2.54 mm pitch.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "15 pins in two rows, 2.54 mm pitch.",
+    "error": "constraints"
+  },
+  {
+    "prompt": "24 pins in a 2x10 grid, 2.54 mm pitch.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "16 pins, two rows, 2.50 mm pitch.",
+    "error": "constraints"
+  }
+]

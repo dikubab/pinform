@@ -1,0 +1,268 @@
+{
+  "mode": "local",
+  "started_utc": "2026-12-22T21:30:57.094111+00:00",
+  "cad_enabled": false,
+  "valid_matches": 2,
+  "valid_cases": 8,
+  "expected_rejections": 4,
+  "invalid_cases": 6,
+  "false_accepts": 2,
+  "provider_failures": 0,
+  "guarded": 0,
+  "structured_responses": 0,
+  "inference_median_ms": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd": 0,
+  "total": 14,
+  "passed": 6,
+  "retrieval_hits": 0,
+  "retrieval_queries": 0,
+  "cad_builds": 0,
+  "cad_median_ms": null,
+  "cad_p95_ms": null,
+  "cases": [
+    {
+      "prompt": "We ran out of a 2.54 mm part: two rows, twelve positions altogether, keyed.",
+      "expected": {
+        "pins": 12,
+        "rows": 2,
+        "pitch": 2.54,
+        "keyed": true
+      },
+      "stage": "interpretation",
+      "detail": "Name each dimension, for example \u201c2.54 mm pitch\u201d.",
+      "match": false,
+      "elapsed_ms": 1.12
+    },
+    {
+      "prompt": "Single-row strip, 5 positions, 100 mil centres, tails 2.8 mm long, keyway left off.",
+      "expected": {
+        "pins": 5,
+        "rows": 1,
+        "pitch": 2.54,
+        "tail": 2.8,
+        "keyed": false
+      },
+      "stage": "interpretation",
+      "detail": "Name each dimension, for example \u201c2.54 mm pitch\u201d.",
+      "match": false,
+      "elapsed_ms": 0.24
+    },
+    {
+      "prompt": "Give me 26 contacts in a double row, spacing 1.27 mm, PCB holes drilled to 0.8 mm.",
+      "expected": {
+        "pins": 26,
+        "rows": 2,
+        "pitch": 1.27,
+        "hole": 0.8
+      },
+      "stage": "interpretation",
+      "detail": "Name each dimension, for example \u201c2.54 mm pitch\u201d.",
+      "match": false,
+      "elapsed_ms": 0.12
+    },
+    {
+      "prompt": "Header for a motor driver: 2 rows, 4 pins each, 2.54 mm pitch, walls 1.3 mm thick.",
+      "expected": {
+        "pins": 8,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.3
+      },
+      "interpretation_ms": 1.16,
+      "actual": {
+        "pins": 4,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.3,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "motor",
+        "driver"
+      ],
+      "match": false,
+      "elapsed_ms": 1.16
+    },
+    {
+      "prompt": "I want a boxed header, ten way, two row, 2 mm pitch, with the polarizing notch.",
+      "expected": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2,
+        "keyed": true
+      },
+      "interpretation_ms": 1.21,
+      "actual": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 1.22
+    },
+    {
+      "prompt": "Thirty-four pins over two rows, 0.1 inch pitch.",
+      "expected": {
+        "pins": 34,
+        "rows": 2,
+        "pitch": 2.54
+      },
+      "stage": "interpretation",
+      "detail": "Use a vertical shrouded male PCB header. Enter dimensions in mm or mils.",
+      "match": false,
+      "elapsed_ms": 0.05
+    },
+    {
+      "prompt": "One row. Nine terminals. Pitch 2.54 mm. Solder tails 3.5 mm. Don't key it.",
+      "expected": {
+        "pins": 9,
+        "rows": 1,
+        "pitch": 2.54,
+        "tail": 3.5,
+        "keyed": false
+      },
+      "stage": "interpretation",
+      "detail": "How many pins? Try \u201c2 \u00d7 8\u201d or \u201c16 pins in two rows\u201d.",
+      "match": false,
+      "elapsed_ms": 0.12
+    },
+    {
+      "prompt": "2x6 header, 2 mm pitch, 1 mm wall, otherwise standard.",
+      "expected": {
+        "pins": 12,
+        "rows": 2,
+        "pitch": 2,
+        "wall": 1
+      },
+      "interpretation_ms": 0.16,
+      "actual": {
+        "pins": 12,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 1.0,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "otherwise"
+      ],
+      "match": true,
+      "elapsed_ms": 0.17
+    },
+    {
+      "prompt": "12 pins, two rows, 2.54 mm pitch, plus a 4 mm mating length.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Name each dimension, for example \u201c2.54 mm pitch\u201d.",
+      "match": true,
+      "elapsed_ms": 0.09
+    },
+    {
+      "prompt": "16 pins, two rows, 2 mm pitch, surface mount.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Use a vertical shrouded male PCB header. Enter dimensions in mm or mils.",
+      "match": true,
+      "elapsed_ms": 0.05
+    },
+    {
+      "prompt": "20 pins, two rows, 2.54 mm pitch, with friction ridges on the outside.",
+      "expected": "interpretation",
+      "interpretation_ms": 0.17,
+      "actual": {
+        "pins": 20,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "friction",
+        "ridges",
+        "outside"
+      ],
+      "match": false,
+      "elapsed_ms": 0.18
+    },
+    {
+      "prompt": "10 pins in two rows, 2.54 mm pitch, contacts made from beryllium copper.",
+      "expected": "interpretation",
+      "interpretation_ms": 0.17,
+      "actual": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "made",
+        "beryllium",
+        "copper"
+      ],
+      "match": false,
+      "elapsed_ms": 0.17
+    },
+    {
+      "prompt": "Female socket, 8 positions, single row, 2.54 mm pitch.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Use a vertical shrouded male PCB header. Enter dimensions in mm or mils.",
+      "match": true,
+      "elapsed_ms": 0.05
+    },
+    {
+      "prompt": "7 pins in two rows at 2 mm pitch.",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Use 2\u201320 pins per row with an equal number in each row.",
+      "match": true,
+      "elapsed_ms": 0.13
+    }
+  ],
+  "cases_sha256": "6358aea25de0fa5c918ab3e970ba5b792d8468efd20f190296c8c9b3fefbb7e1"
+}

@@ -5,6 +5,7 @@ import math
 from typing import Literal
 import httpx
 from pydantic import BaseModel, ConfigDict, ValidationError
+from .coverage import ROW_COUNT, account, keying, metric, numerals, plain
 from .knowledge import retrieve
 
 
@@ -44,7 +45,7 @@ def one(values, name):
 
 
 def local(prompt, guard_only=False):
-    s = prompt.lower().replace("×", "x").replace("–", "-")
+    s = metric(prompt).lower().replace("×", "x").replace("–", "-")
     if re.search(
         r'right[ -]?angle|horizontal|smt|surface[ -]?mount|female|receptacle|usb|circular|coax|socket|unshrouded|\b(?:cm|inches|inch)\b|["″]',
         s,
@@ -52,10 +53,7 @@ def local(prompt, guard_only=False):
         raise Issue(
             "Use a vertical shrouded male PCB header. Enter dimensions in mm or mils."
         )
-    for i, word in enumerate(
-        "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen".split()
-    ):
-        s = re.sub(rf"\b{word}\b", str(i), s)
+    s = numerals(s)
     s = re.sub(r"(\d+(?:\.\d+)?)\s*mils?\b", lambda m: f"{float(m[1])*.0254:.5f} mm", s)
     s = re.sub(
         r"\b(\d+)\s+rows?\s+(?:of|with)\s+(\d+)(?:[ -]*(?:pins?|contacts?|positions?))?\b",
@@ -75,8 +73,10 @@ def local(prompt, guard_only=False):
     rows = one(r, "row count")
     p = [int(a) * int(b) for a, b in grids]
     for m in re.finditer(
-        r"\b(\d+)[ -]*(?:pins?|positions?|contacts?|ways?|poles?)\b( per row)?", s
+        r"\b(\d+)[ -]*(?:pins?|positions?|contacts?|ways?|poles?)\b( per row| each\b(?! \d)| (?:in|on) each row)?", s
     ):
+        if m[2] == " each" and rows is None:
+            continue  # Each what? Leave it to the model and the coverage check.
         p.append(int(m[1]) * ((rows or 2) if m[2] else 1))
     p += [
         int(v) for v in re.findall(r"\b(?:pins|positions|contacts)\s*[:=]\s*(\d+)", s)
@@ -104,13 +104,9 @@ def local(prompt, guard_only=False):
         and re.search(r"\b(pitch|spacing)\b", s)
     ):
         raise Issue("Give the pitch in mm, for example 2.54 mm pitch.")
-    if re.search(
-        r"\b(?:unkeyed|keyless|(?:no|without|remove|omit|leave out)(?: a| the)?(?: center(?:ed)?| polarization)? (?:key|notch))",
-        s,
-    ):
-        keyed = False
-    else:
-        keyed = True if "key" in s else None
+    keyed = keying(prompt)
+    if keyed == "ask":
+        raise Issue("Specify either keyed or unkeyed.")
     return Extraction(pins=pins, rows=rows, keyed=keyed, clarification=None, **vals)
 
 
@@ -187,9 +183,14 @@ def interpret(prompt, docs, overrides=None, mode="local", trace=None):
     if not context:
         context = retrieve("housing configuration standard contact series", docs, 3)
     trace = {} if trace is None else trace
-    if mode in ("ollama", "openai"):
-        if mode == "ollama":
-            from .ollama import model_brief, infer, normalize
+    if mode in ("ollama", "claude", "openai"):
+        if mode != "openai":
+            from .ollama import model_brief, normalize
+
+            if mode == "claude":
+                from .claude import infer
+            else:
+                from .ollama import infer
 
             trace["model_brief"] = model_brief(prompt)
             fields, usage = infer(prompt, context)
@@ -205,17 +206,34 @@ def interpret(prompt, docs, overrides=None, mode="local", trace=None):
         # A deterministic contradiction or unsupported family must still block the model.
         guard = local(prompt, guard_only=True)
         for field, value in guard.model_dump(exclude_none=True).items():
-            if getattr(result, field) != value:
+            sure = field != "rows" or ROW_COUNT.search(numerals(plain(prompt)))
+            if getattr(result, field) is None and sure:
+                # The model left out something the brief states plainly.
+                setattr(result, field, value)
+                trace.setdefault("filled", []).append(field)
+            elif getattr(result, field) != value:
                 raise Issue(
                     f"Model and rule parser disagree on {field}. Restate the requirement."
                 )
         trace["guard"] = "passed"
+        trace["normalized"] = result.model_dump(exclude_none=True)
     elif mode == "local":
         result = local(prompt)
         usage = dict(model="Local rules", input=0, output=0, usd=0)
     else:
         raise Issue("Unknown extractor.", "provider")
     values = result.model_dump(exclude_none=True, exclude={"clarification"})
+    unused = []
+    if "pins" in values:
+        problems, unused = account(
+            prompt, values, values["pins"], values.get("rows", 2)
+        )
+        if problems:
+            raise Issue(
+                "Not built, because these can’t be modeled: "
+                + "; ".join(problems)
+                + ". Remove them from the brief or handle them separately."
+            )
     values.update(overrides or {})
     if "pins" not in values:
         raise Issue("How many pins? Try “2 × 8” or “16 pins in two rows”.")
@@ -258,5 +276,6 @@ def interpret(prompt, docs, overrides=None, mode="local", trace=None):
         evidence=evidence,
         hits=context,
         usage=usage,
+        unused=unused,
         interpretation_ms=round(1000 * (time.perf_counter() - start), 2),
     )

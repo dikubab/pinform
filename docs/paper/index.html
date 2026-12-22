@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinform pipeline paper</title>
+<meta name="claude:search" content="A paper-style technical report with an end-to-end pipeline infographic for Pinform, a prototype that turns a written connector request into a checked 3D CAD part, reading it with a local Qwen model or with Claude. Compares both engines and covers method, before and after results, limits, value to companies and references. White page with a deep teal opening band and orange marks; also a white paper or explainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1415);--ink:light-dark(#101618,#e9efef);--soft:light-dark(#47555a,#a6b4b7);--line:light-dark(#c5d0d2,#33434a);--teal:light-dark(#0a5a66,#74c8d4);--hot:light-dark(#b8420a,#ff9a5c);--tint:light-dark(#e6f1f2,#16262a);--band:light-dark(#0a4f5a,#07363e);--ai:#b8420a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+html{scroll-padding-top:64px}
+.band{padding-block:clamp(30px,4vw,60px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.top{background:var(--band);color:#fff}.tint{background:var(--tint)}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.06;margin:0 0 16px;text-wrap:balance;max-width:22ch}
+h2{font-size:clamp(25px,2.7vw,34px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:28px 0 6px}
+p,ul,ol{margin:0 0 14px;max-width:68ch}li{margin-bottom:6px}
+a{color:var(--teal)}a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+nav{border-bottom:1px solid var(--line);background:var(--bg);padding-inline:max(5vw,16px)}
+nav div{display:flex;gap:22px;max-width:1180px;margin:auto}nav a{flex:none;padding:12px 0;font-size:15px;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+.scroll{overflow-x:auto}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px}
+@media(min-width:980px){.duo{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+figure{margin:0}figcaption{font-size:15px;line-height:1.5;color:var(--soft);margin-top:12px;max-width:72ch}
+svg{display:block;width:100%;height:auto;min-width:560px}
+svg text{font-family:Literata,Georgia,serif;fill:var(--ink);font-size:16px}
+svg .t{font-size:19px;font-weight:700}svg .w{fill:#fff}svg .r{fill:var(--hot)}svg .m{text-anchor:middle}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px 32px;list-style:none;padding:0;max-width:none;margin:22px 0 0}
+.steps b{display:block;font-size:19px;line-height:1.3}.steps .big{font-size:42px;line-height:1.1;color:var(--teal)}.steps .hot{color:var(--hot)}
+.steps li{border-top:2px solid var(--ink);padding-top:12px;margin:0;font-size:16px}
+img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}caption{text-align:left;font-size:15px;color:var(--soft);padding-bottom:8px}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}thead th{border-bottom:2px solid var(--ink)}
+.bars{max-width:none}.bars div{margin-bottom:14px}.bars span{display:block;font-size:15.5px}.bars i{display:block;height:16px;background:var(--teal);margin-top:4px}.bars i.x{background:var(--ai)}.bars h4{margin:18px 0 6px;font-size:16px}
+.eq{background:var(--tint);padding:16px 18px;margin:0 0 16px;font-size:16px;max-width:72ch}
+#refs li{font-size:15.5px;overflow-wrap:anywhere;max-width:86ch}.c{text-decoration:none}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="band top"><div class="in">
+<h1>From a written request to a checked 3D part</h1>
+<p>A valid 3D model can still be the wrong part. Pinform lets an AI model read a connector request, then makes ordinary code account for what was asked before anything is built. In our tests, no wrong part was built without a warning once those checks were in place. On 14 new requests run after the last fix, Claude Opus 5.6 handled all 14 correctly and the smaller, local Qwen3.5 handled 12.</p>
+<p style="margin:0;font-size:15px">Wondimu Dikubab · Technical report, 22 December 2026 · Prepared with Claude (Anthropic) · Not peer reviewed</p>
+</div></header>
+<nav aria-label="Sections"><div class="scroll"><a href="#pipeline">Pipeline</a><a href="#abstract">Abstract</a><a href="#related">Related work</a><a href="#method">Method</a><a href="#results">Results</a><a href="#engines">Claude and Qwen</a><a href="#meaning">What it means</a><a href="#companies">For companies</a><a href="#limits">Limits</a><a href="#pilot">Pilot</a><a href="#references">References</a></div></nav>
+
+<section class="band" id="pipeline"><div class="in duo">
+<div>
+<h2>The AI proposes values. Code decides whether to build.</h2>
+<p>The orange box is the only step that uses a language model: Qwen3.5 on the user's own computer, or Claude in the cloud if it has been switched on. Either one fills in a short form: pins, rows, pitch, wall, tail, hole and keyway. It never writes CAD code and never approves its own answer.</p>
+<h3>Four checks stand between the request and the file</h3>
+<ul>
+<li><b>Agreement.</b> A separate rule-based reader looks at the same request. If the two disagree, the build stops.</li>
+<li><b>Coverage.</b> Every number must be used, and every proposed size must be named in the request. Known features the tool can't make, such as mounting ears, stop the build.</li>
+<li><b>Fit.</b> The pin must pass through the hole, and enough material must remain between holes.</li>
+<li><b>Geometry.</b> The saved STEP file is reopened, and its solids are counted and compared by volume.</li>
+</ul>
+<h3>What comes out</h3>
+<p>Either a 3D part with its sources and settings, or a plain reason for stopping. Words the tool doesn't recognise don't stop the build. They are listed next to the model for the engineer to judge.</p>
+<h3>Built and proposed</h3>
+<p>Everything with a solid outline exists and was tested. The dashed box, a link to a company's CAD and product-data systems, is a proposal and has not been built.</p>
+</div>
+<figure><div class="scroll">
+<svg viewBox="0 0 720 1130" role="img" aria-label="Pipeline: a written request goes to an AI model, Qwen or Claude, and a rule-based reader. Coverage and agreement checks decide whether to build or stop. Accepted values are completed from series sheets, checked for fit, built, reopened and measured, reviewed by an engineer and exported. A company CAD link is proposed.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--hot)"/></marker></defs>
+<g fill="none" stroke="var(--ink)" stroke-width="2">
+<path d="M330 84V146" marker-end="url(#a)"/><path d="M250 114H125V146" marker-end="url(#a)"/><path d="M330 114H250"/>
+<path d="M330 228V284" marker-end="url(#a)"/><path d="M125 228V324H218" marker-end="url(#a)"/>
+<path d="M330 364V406" marker-end="url(#a)"/><path d="M330 526V584" marker-end="url(#a)"/><path d="M330 664V708" marker-end="url(#a)"/><path d="M330 788V832" marker-end="url(#a)"/><path d="M330 912V956" marker-end="url(#a)"/>
+<path d="M600 228V624H444" marker-end="url(#a)"/><path d="M520 187H444" marker-end="url(#a)"/>
+<path d="M440 996H518" stroke-dasharray="7 6" marker-end="url(#a)"/></g>
+<g fill="none" stroke="var(--hot)" stroke-width="2"><path d="M216 466H172" marker-end="url(#b)"/><path d="M95 508V564H20V44H216" marker-end="url(#b)"/></g>
+<g fill="var(--tint)" stroke="var(--teal)" stroke-width="2"><rect x="220" y="4" width="220" height="80"/><rect x="40" y="148" width="170" height="80"/><rect x="522" y="148" width="170" height="80"/><rect x="220" y="286" width="220" height="78"/><rect x="220" y="586" width="220" height="78"/><rect x="220" y="710" width="220" height="78"/><rect x="220" y="834" width="220" height="78"/><rect x="220" y="958" width="220" height="78"/></g>
+<rect x="220" y="148" width="220" height="80" fill="var(--ai)"/>
+<path d="M330 408L444 466L330 524L216 466z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<rect x="40" y="424" width="130" height="84" fill="var(--bg)" stroke="var(--hot)" stroke-width="2"/>
+<rect x="522" y="958" width="180" height="78" fill="var(--bg)" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="330" y="38" class="t m">Written request</text><text x="330" y="62" class="m">plain English</text>
+<text x="125" y="182" class="t m">Rule reader</text><text x="125" y="206" class="m">patterns, no AI</text>
+<text x="330" y="182" class="t m w">Read the request</text><text x="330" y="206" class="m w">Qwen local or Claude</text>
+<text x="607" y="182" class="t m">Series sheets</text><text x="607" y="206" class="m">BM25 search</text>
+<text x="330" y="319" class="t m">Check coverage</text><text x="330" y="343" class="m">and agreement</text>
+<text x="330" y="461" class="m" style="font-weight:700">Everything</text><text x="330" y="481" class="m" style="font-weight:700">accounted for?</text>
+<text x="105" y="460" class="t m r">Stop</text><text x="105" y="484" class="m">say why</text>
+<text x="188" y="452" class="m r">no</text><text x="346" y="556">yes</text>
+<text x="28" y="590" class="r">engineer rewords</text>
+<text x="330" y="619" class="t m">Complete and fit</text><text x="330" y="643" class="m">defaults, clearances</text>
+<text x="612" y="420">stock</text><text x="612" y="440">sizes</text>
+<text x="330" y="743" class="t m">Build the solid</text><text x="330" y="767" class="m">CadQuery, fixed recipe</text>
+<text x="330" y="867" class="t m">Reopen and measure</text><text x="330" y="891" class="m">STEP file read back</text>
+<text x="330" y="991" class="t m">Engineer reviews</text><text x="330" y="1015" class="m">3D view, notes, revisions</text>
+<text x="612" y="991" class="t m">Company CAD</text><text x="612" y="1015" class="m">proposed, not built</text>
+<path d="M330 1036V1078" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#a)"/>
+<text x="330" y="1102" class="t m">STEP, STL and a JSON record</text>
+</svg></div>
+<figcaption>Figure 1. The end-to-end pipeline. A failed fit or geometry check also stops the build and keeps the previous revision.</figcaption></figure>
+</div></section>
+
+<section class="band tint" id="abstract"><div class="in">
+<h2>Abstract</h2>
+<p>Language models can turn text into CAD input, but fluent output and a valid solid do not show that a request was followed. We present Pinform, a prototype for one family of connector headers. A language model proposes seven typed values. It is either Qwen3.5 4B running locally or Claude Opus 5.6 through a paid cloud service. Deterministic code compares them with the original wording, stops on requirements it cannot meet, adds stock sizes from reference sheets, builds the part and re-reads the exported file.</p>
+<p>On 26 requests written to probe ignored requirements, the earlier version built nine wrong parts with Qwen without a warning. After coverage checks were added it built none without a warning and two with one. We then ran both models over 80 requests. Claude handled 74 correctly and Qwen 69. Claude read all 41 valid requests correctly, and its four needless refusals came from our own rules. After those rules were fixed, Claude handled 14 of 14 new requests and Qwen 12. All requests are synthetic and most guided development, so the results show the mechanism working rather than expected accuracy at a company.</p>
+<ul class="steps">
+<li><b class="big hot">9 → 0</b>wrong parts built without a warning, 26 requests, Qwen</li>
+<li><b class="big">14 and 12</b>of 14 new requests handled correctly by Claude and by Qwen, after the last fix</li>
+<li><b class="big">41 and 36</b>of 41 valid requests read correctly by Claude and by Qwen, before the checks</li>
+<li><b class="big">0.9 cents and $0</b>in API charges per request, Claude and Qwen</li>
+</ul></div></section>
+
+<section class="band" id="related"><div class="in">
+<h2>Most text-to-CAD research generates shapes. This work checks requests.</h2>
+<p>DeepCAD treated CAD models as sequences of operations and released 178,238 of them <a class="c" href="#r1">[1]</a>. Text2CAD generates such sequences from written prompts at beginner to expert level <a class="c" href="#r2">[2]</a>. Later systems generate CadQuery code directly, including Text-to-CadQuery <a class="c" href="#r3">[3]</a> and CAD-Coder, which adds a geometric reward in training <a class="c" href="#r4">[4]</a>. A broad study of GPT-4 in design and manufacturing found both useful abilities and clear shortcomings <a class="c" href="#r5">[5]</a>.</p>
+<p>Pinform makes a narrower trade. It gives up free-form shapes and keeps a fixed, tested recipe, in the tradition of knowledge-based engineering, where repeated design work is automated from captured rules. A review of 50 studies in that field called for better traceability and for ways to measure whether such systems pay off <a class="c" href="#r6">[6]</a>.</p>
+<p>Four other ideas shape the design:</p>
+<ul>
+<li><b>Constrained output.</b> Generation can be restricted to a grammar or schema <a class="c" href="#r7">[7]</a>. That guarantees the form of an answer, not its truth, and strict formats can reduce performance on reasoning tasks <a class="c" href="#r8">[8]</a>. Arithmetic and unit conversion are therefore done in code.</li>
+<li><b>Retrieval.</b> Supplying documents to a model is well established <a class="c" href="#r9">[9]</a>. Pinform ranks its sheets with BM25 <a class="c" href="#r10">[10]</a>, and code, not the model, takes the final stock sizes from them.</li>
+<li><b>Declining to answer.</b> Selective classification trades coverage for lower risk by letting a system abstain <a class="c" href="#r11">[11]</a>. Pinform abstains by rule instead of by model confidence.</li>
+<li><b>Automation bias.</b> People over-rely on automated aids, and both missed problems and wrong actions follow when the aid is imperfect <a class="c" href="#r12">[12]</a>. A row of green ticks beside a wrong part is that kind of risk.</li>
+</ul></div></section>
+
+<section class="band tint" id="method"><div class="in duo"><div>
+<h2>Method: every part of the request needs an outcome</h2>
+<p><b>Scope.</b> Vertical through-hole shrouded headers with one or two rows, 2 to 20 contacts per row, and a pitch of 1.27, 2.00 or 2.54 mm. The reference sheets and tolerances are synthetic.</p>
+<p><b>Reading.</b> Code converts mils to millimetres and labels grids such as “2 × 8”. Qwen3.5 4B <a class="c" href="#r13">[13]</a> runs through Ollama at temperature 0. Claude Opus 5.6 <a class="c" href="#r16">[16]</a> runs through Anthropic's API at low effort. Both get the same instructions and must fill in the same fixed schema. Row and column counts are multiplied in code.</p>
+<p><b>Coverage.</b> Four rules then apply:</p>
+<ol>
+<li>A number left over after matching pins, rows and sizes stops the build.</li>
+<li>A size the model proposes must appear in the request under its own name. A “6 mm mating length” cannot become a 6 mm tail.</li>
+<li>Known features with no setting, such as latches, plating or current rating, stop the build.</li>
+<li>Any other unfamiliar word is listed beside the part.</li>
+</ol>
+<p><b>Fit.</b> For pin width <i>w</i>, hole <i>h</i> and pitch <i>p</i>:</p>
+<p class="eq"><i>h</i> ≥ √2·<i>w</i> + 0.10 mm &nbsp; and &nbsp; <i>p</i> − <i>h</i> ≥ 0.35 mm<br>A 0.64 mm square pin has a 0.905 mm diagonal, so a 1.10 mm hole leaves 0.195 mm.</p>
+<p><b>Build.</b> CadQuery makes one housing and separate contacts. Code checks for overlaps, exports STEP, the international product-data exchange format <a class="c" href="#r14">[14]</a>, then reopens it and compares the number of solids and the total volume.</p>
+</div><figure><img src="stopped.jpg" width="707" height="469" alt="Pinform showing an orange message that it did not build a request for a 12 mm tall housing with mounting ears, with the previous part still displayed">
+<figcaption>Figure 2. A request for a 12 mm tall housing with mounting ears now stops and names each problem. The earlier version built the standard part and showed 6 of 6 checks passed. The model on screen is the previous revision, kept in place.</figcaption></figure></div></section>
+
+<section class="band" id="results"><div class="in">
+<h2>Results: wrong parts without a warning fell to zero in these tests</h2>
+<p>This section measures the coverage checks. “AI” here means Qwen, the engine in use before and after the change.</p>
+<div class="duo"><div>
+<h3>Wrong parts built from 26 requirement requests</h3>
+<div class="bars" id="bars"></div>
+<p style="font-size:15px;color:var(--soft)">The two remaining cases in each mode asked for a glass-filled housing and for hooks. The words were listed as not used, but the parts were still built. We count both as failures.</p>
+</div><div>
+<h3>What still fails in AI mode</h3>
+<ul>
+<li><b>Two valid requests refused.</b> One said “ten contacts along one row”, where the model left out the row count. The other said “must not have a polarisation slot”. Both now work, after the later fix below.</li>
+<li><b>Two unsupported requests built with a warning:</b> the glass-filled housing and the hooks.</li>
+</ul>
+<p>Across these 66 requests, AI mode handled 62 correctly and rules alone handled 55. The rules never understood the six reworded requests. The AI adds language coverage, and the rules add restraint.</p>
+</div></div>
+<div class="scroll" style="margin-top:24px"><table class="stack"><caption>Table 1. Requests handled correctly, before and after the coverage checks. A valid request must give the right values, and an invalid one must stop at the expected stage.</caption>
+<thead><tr><th>Test set</th><th>Role</th><th>AI before</th><th>AI after</th><th>Rules before</th><th>Rules after</th></tr></thead><tbody>
+<tr><td>Original, 26</td><td>Development</td><td>26</td><td>26</td><td>26</td><td>26</td></tr>
+<tr><td>Reworded, 6</td><td>Development</td><td>6</td><td>6</td><td>0</td><td>0</td></tr>
+<tr><td>Spot check, 8</td><td>Written after the first version</td><td>7</td><td>7</td><td>5</td><td>5</td></tr>
+<tr><td>Requirements, 14</td><td>Chosen to find weak spots, then used for the fix</td><td>8</td><td>14</td><td>10</td><td>14</td></tr>
+<tr><td>Fresh, 12</td><td>Written before the new code was first run</td><td>2</td><td>9</td><td>3</td><td>10</td></tr>
+</tbody></table></div>
+<p style="margin-top:18px">On its first run over the fresh set, AI mode scored 8. One failure revealed the mislabelled mating length, and the naming rule was added because of it. The final 9 is therefore not an independent result.</p>
+<p>In the final AI-mode runs, 33 parts were built, exported and reopened successfully. The software's 92 automated tests, including those for the Claude engine and the later fix, also pass.</p>
+</div></section>
+
+<section class="band tint" id="engines"><div class="in">
+<h2>Claude read more of our test requests correctly, and our own rules were holding both models back</h2>
+<p>We tested both models with the same instructions, code and checks. The first test exposed faults in our rules. We fixed them, then tested again on requests neither model had seen.</p>
+<div class="duo"><div>
+<h3>Requests handled correctly</h3>
+<div class="bars" id="vs"></div>
+<p style="font-size:15px;color:var(--soft)">Orange is Claude, teal is Qwen and grey is rules alone. The middle group re-checks the saved answers from the first test with the fixed rules, so it shows what the fix did. It isn't new evidence about the models.</p>
+</div><div>
+<h3>What the first test showed</h3>
+<p>Claude understood “keyway left off”, “4 pins each”, “a 2.54 mm part” and “thirty-four pins, 0.1 inch pitch”. The rule checks did not, so four valid parts were refused.</p>
+<h3>What we fixed</h3>
+<p>The rules now read those phrases. They can also fill in a value the request states plainly but the model left out. They still can't overrule a value the model gave: a disagreement stops the build.</p>
+<h3>What the new requests showed</h3>
+<p>Claude made no errors. Qwen read “polarized” as having no keyway, which the checks stopped, and built a part without the requested “snap-in retention clips”, with a warning.</p>
+</div></div>
+<div class="scroll"><table class="stack"><caption>Table 2. Claude and Qwen on the same requests, before and after the rules were fixed.</caption>
+<thead><tr><th>Measure</th><th>Claude Opus 5.6</th><th>Qwen3.5 4B</th></tr></thead><tbody>
+<tr><td>First test, 80 requests: handled correctly</td><td>74</td><td>69</td></tr>
+<tr><td>First test: valid requests read correctly, before checks</td><td>41 of 41</td><td>36 of 41</td></tr>
+<tr><td>First test: valid requests refused</td><td>4 of 41</td><td>7 of 41</td></tr>
+<tr><td>Same 80 answers, fixed rules: handled correctly</td><td>78</td><td>75</td></tr>
+<tr><td>Same 80 answers, fixed rules: valid requests refused</td><td>0 of 41</td><td>1 of 41</td></tr>
+<tr><td>New test, 14 requests: handled correctly</td><td>14</td><td>12</td></tr>
+<tr><td>New test: valid requests refused</td><td>0 of 8</td><td>1 of 8</td></tr>
+<tr><td>Unsupported requests still built with fixed rules, all with a warning</td><td>2 of 45</td><td>5 of 45</td></tr>
+<tr><td>Typical AI response time (median), first and new test</td><td>1.72 s, 1.81 s</td><td>1.25 s, 0.95 s</td></tr>
+<tr><td>API charge, first and new test</td><td>$0.70, $0.12</td><td>$0</td></tr>
+<tr><td>Where the request goes</td><td>Anthropic's API</td><td>Stays on the computer</td></tr>
+</tbody></table></div>
+<div class="duo"><div>
+<h3>Which to choose</h3>
+<p>Qwen suits confidential work and has no charge per request. Claude suits varied wording where sending the text out is allowed. Rules alone handled 9 of the 14 new requests.</p>
+</div><div>
+<h3>How far to trust this</h3>
+<p>A gap of two on 14 requests is too small to rank the models. Each ran once. We wrote all the requests, and developed the instructions and older requests with Qwen. The 14 new ones were written while the rules were being fixed, but not run until the code was final. Claude's time includes the network, and Qwen shared the computer with CAD builds.</p>
+</div></div></div></section>
+
+<section class="band" id="meaning"><div class="in">
+<h2>What this means</h2>
+<ul class="steps">
+<li><b>Valid is not the same as right</b>Geometry checks passed on every wrong part in the “before” tests. A checker also has to look back at the request.</li>
+<li><b>The model can be swapped</b>Because the checks sit outside the model, a company can change engines and keep the same safeguards and tests.</li>
+<li><b>Stopping is a useful answer</b>A clear refusal costs a reworded sentence. A wrong part found at assembly can cost far more.</li>
+<li><b>Checks need checking too</b>The earlier guard misread “not keyed”, so rules mode built the opposite of the request. The rules need tests as much as the AI does.</li>
+</ul></div></section>
+
+<section class="band tint" id="companies"><div class="in">
+<h2>How it could help companies</h2>
+<p>These are expected uses, not measured outcomes. No company has trialled Pinform.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Who</th><th>Possible use</th><th>What they would need first</th></tr></thead><tbody>
+<tr><td>Connector makers</td><td>Turn customer enquiries into a first 3D concept, or a list of questions, while the customer is still engaged</td><td>Their own approved series data and design rules</td></tr>
+<tr><td>Electronics and product teams</td><td>Get a placeholder part for early layout without waiting for a CAD specialist</td><td>A clear “concept only” status in their library</td></tr>
+<tr><td>Engineering managers</td><td>See which request, sheet and manual change produced each revision</td><td>Sign-in, access control and approval steps</td></tr>
+<tr><td>Firms with confidential designs</td><td>Use Qwen and keep requests on their own machines</td><td>A security review of the local setup, with Claude left off</td></tr>
+<tr><td>CAD automation teams</td><td>Put a language front end on templates they already trust</td><td>An adapter to their CAD system, not yet built</td></tr>
+</tbody></table></div>
+<h3>Estimating the value</h3>
+<p class="eq">Hours saved per month = requests × [ share accepted × minutes saved − share stopped × minutes to reword − minutes to review ] ÷ 60</p>
+<p>As an illustration only: with 200 requests a month, 70% accepted, 20 minutes saved on each, 30% stopped at 3 minutes each, and 4 minutes to review every request, the result is about 30 hours. If the saving is only 5 minutes, the result is negative. A company should measure its own numbers before investing.</p>
+<p>Clean exchange files matter too. A NIST study put the cost of poor software interoperability in the US capital facilities industry at $15.8 billion in 2002 <a class="c" href="#r15">[15]</a>. That is a different industry, so it shows why open formats matter and says nothing about savings from this tool.</p>
+</div></section>
+
+<section class="band" id="limits"><div class="in">
+<h2>Limits</h2>
+<ul>
+<li><b>Small, synthetic tests.</b> The same project wrote the tool and the requests. Ninety-four requests cannot estimate accuracy on real customer wording.</li>
+<li><b>The word lists are finite.</b> An unlisted feature without a number, such as “hooks”, still builds with a warning that a hurried reader could miss.</li>
+<li><b>One product family.</b> Housing height, pin size and mounting features cannot be changed.</li>
+<li><b>Concept geometry only.</b> There is no mating part, tolerance stack, material, current rating or tooling check. An engineer must decide whether a part is fit for use.</li>
+<li><b>A demo, not a shared service.</b> It has no sign-in, and saved designs are not encrypted.</li>
+<li><b>Indicative timing.</b> Some tests ran at the same time on one computer.</li>
+<li><b>Cloud use has conditions.</b> Claude Opus 5.6 requires 30-day data retention by Anthropic, so a company must approve that first. The author used Claude to help build and write this work, which is a possible source of bias in the comparison.</li>
+</ul></div></section>
+
+<section class="band tint" id="pilot"><div class="in">
+<h2>A pilot that could prove or disprove the value</h2>
+<ol class="steps">
+<li><b>Pick one family</b>Load a company's approved sizes and rules for a single connector series.</li>
+<li><b>Collect real requests</b>Have an engineer label past requests that the developers never see.</li>
+<li><b>Compare four ways</b>Existing CAD template, rules only, rules with Qwen and rules with Claude, on the same requests.</li>
+<li><b>Measure what matters</b>Wrong parts without a warning, needless refusals, total engineer time and corrections.</li>
+</ol>
+<p style="margin-top:22px">If the existing template gives the same quality with less effort, the company should keep it. The AI layer is worth adding only where it handles more valid requests or reduces corrections.</p>
+<h3>Conclusion</h3>
+<p>Pinform shows a workable division of labour: a model interprets wording, and code accounts for the request, enforces limits and tests the file. Checking the request again removed the silent errors. Comparing Claude with Qwen then showed that some of our own checks were too narrow, and fixing them helped both models.</p>
+</div></section>
+
+<section class="band" id="references"><div class="in">
+<h2>References</h2>
+<ol id="refs">
+<li id="r1">R. Wu, C. Xiao, C. Zheng. DeepCAD: A Deep Generative Network for Computer-Aided Design Models. ICCV 2021, 6772–6782. <a href="https://arxiv.org/abs/2105.09492">arXiv:2105.09492</a></li>
+<li id="r2">M. S. Khan et al. Text2CAD: Generating Sequential CAD Models from Beginner-to-Expert Level Text Prompts. NeurIPS 2024. <a href="https://arxiv.org/abs/2409.17106">arXiv:2409.17106</a></li>
+<li id="r3">H. Xie, F. Ju. Text-to-CadQuery: Automating CAD Model Generation from Text with Scalable Large Language Models. 2025. <a href="https://arxiv.org/abs/2505.06507">arXiv:2505.06507</a></li>
+<li id="r4">Y. Guan et al. CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward. 2025. <a href="https://arxiv.org/abs/2505.19713">arXiv:2505.19713</a></li>
+<li id="r5">L. Makatura et al. How Can Large Language Models Help Humans in Design and Manufacturing? 2023. <a href="https://arxiv.org/abs/2307.14377">arXiv:2307.14377</a></li>
+<li id="r6">W. J. C. Verhagen, P. Bermell-Garcia, R. E. C. van Dijk, R. Curran. A critical review of Knowledge-Based Engineering: An identification of research challenges. Advanced Engineering Informatics 26(1), 5–15, 2012. <a href="https://research.tudelft.nl/en/publications/a-critical-review-of-knowledge-based-engineering-an-identificatio/">TU Delft record</a></li>
+<li id="r7">B. T. Willard, R. Louf. Efficient Guided Generation for Large Language Models. 2023. <a href="https://arxiv.org/abs/2307.09702">arXiv:2307.09702</a></li>
+<li id="r8">Z. R. Tam et al. Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models. EMNLP 2024 Industry Track. <a href="https://aclanthology.org/2024.emnlp-industry.91">ACL Anthology</a></li>
+<li id="r9">P. Lewis et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. 2020. <a href="https://arxiv.org/abs/2005.11401">arXiv:2005.11401</a></li>
+<li id="r10">S. Robertson, H. Zaragoza. The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in Information Retrieval 3(4), 333–389, 2009. <a href="https://doi.org/10.1561/1500000019">doi:10.1561/1500000019</a></li>
+<li id="r11">Y. Geifman, R. El-Yaniv. Selective Classification for Deep Neural Networks. 2017. <a href="https://arxiv.org/abs/1705.08500">arXiv:1705.08500</a></li>
+<li id="r12">R. Parasuraman, D. H. Manzey. Complacency and Bias in Human Use of Automation: An Attentional Integration. Human Factors 52(3), 381–410, 2010. <a href="https://doi.org/10.1177/0018720810376055">doi:10.1177/0018720810376055</a></li>
+<li id="r13">Qwen team. Qwen3.5-4B model card. <a href="https://huggingface.co/Qwen/Qwen3.5-4B">Hugging Face</a></li>
+<li id="r14">ISO 10303-242:2025. Product data representation and exchange. Part 242: Managed model-based 3D engineering. This edition is cited for background; compliance with it was not tested. <a href="https://www.iso.org/standard/84300.html">ISO catalogue</a></li>
+<li id="r15">M. P. Gallaher et al. Cost Analysis of Inadequate Interoperability in the U.S. Capital Facilities Industry. NIST GCR 04-867, 2004. <a href="https://nvlpubs.nist.gov/nistpubs/gcr/2004/NIST.GCR.04-867.pdf">NIST PDF</a></li>
+<li id="r16">Anthropic. Claude Opus 5.6 model documentation. <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview">Claude docs</a></li>
+</ol>
+<p style="font-size:15px;color:var(--soft)">Source details were checked against publisher, arXiv or catalogue records. The full text of every source was not reviewed.</p>
+</div></section>
+<script>{
+const d=[['AI mode, before: 9, none with a warning',9,1],['AI mode, after: 2, both with a warning',2,0],['Rules only, before: 13, none with a warning',13,1],['Rules only, after: 2, both with a warning',2,0]];
+document.getElementById('bars').innerHTML=d.map(([l,n,x])=>`<div><span>${l}</span><i class="${x?'x':''}" style="width:${n/13*100}%"></i></div>`).join('');
+document.getElementById('vs').innerHTML=[['First test, 80 requests',80,74,69,61],['Same 80, after the fix',80,78,75,64],['New test, 14 requests',14,14,12,9]].map(([t,n,...v])=>`<h4>${t}</h4>`+v.map((x,i)=>`<div><span>${['Claude','Qwen','Rules alone'][i]}: ${x} of ${n}</span><i style="width:${x/n*100}%;background:var(${['--ai','--teal','--soft'][i]})"></i></div>`).join('')).join('');
+}</script>
+</body></html>

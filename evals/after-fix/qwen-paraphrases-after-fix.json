@@ -1,0 +1,560 @@
+{
+  "mode": "ollama",
+  "started_utc": "2026-12-22T21:37:33.943172+00:00",
+  "cad_enabled": true,
+  "valid_matches": 6,
+  "valid_cases": 6,
+  "expected_rejections": 0,
+  "invalid_cases": 0,
+  "false_accepts": 0,
+  "provider_failures": 0,
+  "guarded": 0,
+  "structured_responses": 6,
+  "inference_median_ms": 1851.56,
+  "input_tokens": 3275,
+  "output_tokens": 306,
+  "usd": 0,
+  "total": 6,
+  "passed": 6,
+  "retrieval_hits": 0,
+  "retrieval_queries": 0,
+  "cad_builds": 6,
+  "cad_median_ms": 2588.4399999999996,
+  "cad_p95_ms": 2856.5,
+  "cases": [
+    {
+      "prompt": "Arrange fourteen terminals in two parallel rows on 2.00 mm centers, with no keyway.",
+      "expected": {
+        "pins": 14,
+        "rows": 2,
+        "pitch": 2,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "interpretation_ms": 0.3,
+      "actual": {
+        "pins": 14,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 551,
+        "output": 51,
+        "usd": 0,
+        "inference_ms": 3538.05,
+        "provider": "ollama",
+        "load_ms": 1.09
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2615.91,
+      "solids": 15,
+      "checks": [
+        [
+          "Solid integrity",
+          "15 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.193 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.10 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.50 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "3b7186ed6f5c2bead1406d7d58cc190496f0cca54cccf2d011286ce0650eae6d",
+      "model_brief": "Arrange fourteen terminals in two parallel rows on 2.00 mm centers, with no keyway.",
+      "extraction": {
+        "pins": 14,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": false,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": "no keyway"
+      },
+      "normalized": {
+        "pins": 14,
+        "rows": 2,
+        "pitch": 2.0,
+        "keyed": false
+      },
+      "guard": "passed",
+      "elapsed_ms": 2617.21
+    },
+    {
+      "prompt": "Place a dozen terminals in a single line at 2.54 mm pitch.",
+      "expected": {
+        "pins": 12,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "interpretation_ms": 0.3,
+      "actual": {
+        "pins": 12,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 536,
+        "output": 50,
+        "usd": 0,
+        "inference_ms": 3427.87,
+        "provider": "ollama",
+        "load_ms": 0.43
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2560.97,
+      "solids": 13,
+      "checks": [
+        [
+          "Solid integrity",
+          "13 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "9d37359689b2161ddcabb99471a15f00d6b65f068adfcfe94c01535e1474b2db",
+      "model_brief": "Place a dozen terminals in a single line at 2.54 mm pitch.",
+      "extraction": {
+        "pins": 12,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "normalized": {
+        "pins": 12,
+        "rows": 1,
+        "pitch": 2.54
+      },
+      "guard": "passed",
+      "elapsed_ms": 2562.25
+    },
+    {
+      "prompt": "Use two rows, each carrying five terminals. Leave out the polarization notch. Pitch is 2 mm.",
+      "expected": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "interpretation_ms": 0.38,
+      "actual": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 540,
+        "output": 51,
+        "usd": 0,
+        "inference_ms": 2208.57,
+        "provider": "ollama",
+        "load_ms": 51.47
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2418.96,
+      "solids": 11,
+      "checks": [
+        [
+          "Solid integrity",
+          "11 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.193 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.10 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.50 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "bc9fb4fb27eb95cc61a023479642352e3891f8a1854ef70200a0337ed88857ab",
+      "model_brief": "Use two rows, each carrying five terminals. Leave out the polarization notch. Pitch is 2 mm.",
+      "extraction": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": false,
+        "clarification": null,
+        "pins_per_row": 5,
+        "key_phrase": "no polarization notch"
+      },
+      "normalized": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2.0,
+        "keyed": false
+      },
+      "guard": "passed",
+      "elapsed_ms": 2420.3
+    },
+    {
+      "prompt": "I need eighteen electrical connections split evenly between two rows at 100 mil pitch.",
+      "expected": {
+        "pins": 18,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "interpretation_ms": 0.32,
+      "actual": {
+        "pins": 18,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 538,
+        "output": 50,
+        "usd": 0,
+        "inference_ms": 1440.84,
+        "provider": "ollama",
+        "load_ms": 0.43
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2856.5,
+      "solids": 19,
+      "checks": [
+        [
+          "Solid integrity",
+          "19 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "d30b0b3e892166488653d84a8b5b92a7c07d70d9f7a74b7f5921065dc40f5b70",
+      "model_brief": "I need eighteen electrical connections split evenly between two rows at 2.54 mm pitch.",
+      "extraction": {
+        "pins": 18,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "normalized": {
+        "pins": 18,
+        "rows": 2,
+        "pitch": 2.54
+      },
+      "guard": "passed",
+      "elapsed_ms": 2858.13
+    },
+    {
+      "prompt": "Eight terminals in a single line, spaced 1.27 mm apart, with 2.5 mm solder tails.",
+      "expected": {
+        "pins": 8,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": 0.7,
+        "tail": 2.5,
+        "hole": 0.75,
+        "keyed": true
+      },
+      "interpretation_ms": 0.35,
+      "actual": {
+        "pins": 8,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": 0.7,
+        "tail": 2.5,
+        "hole": 0.75,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 555,
+        "output": 51,
+        "usd": 0,
+        "inference_ms": 1494.54,
+        "provider": "ollama",
+        "load_ms": 51.82
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2402.38,
+      "solids": 9,
+      "checks": [
+        [
+          "Solid integrity",
+          "9 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.184 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "0.52 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "0.87 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "8d13745deebb0e1f52e99fb4536d0a0ffaf47da9d964486e51aecd986e6587d2",
+      "model_brief": "Eight terminals in a single line, spaced 1.27 mm apart, with 2.5 mm solder tails.",
+      "extraction": {
+        "pins": 8,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": null,
+        "tail": 2.5,
+        "hole": null,
+        "keyed": false,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "normalized": {
+        "pins": 8,
+        "rows": 1,
+        "pitch": 1.27,
+        "tail": 2.5
+      },
+      "guard": "passed",
+      "elapsed_ms": 2403.65
+    },
+    {
+      "prompt": "Make a header with 14 terminals across two rows and a centered keyway. Pitch 2.54 mm.",
+      "expected": {
+        "pins": 14,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "interpretation_ms": 0.34,
+      "actual": {
+        "pins": 14,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 555,
+        "output": 53,
+        "usd": 0,
+        "inference_ms": 1311.05,
+        "provider": "ollama",
+        "load_ms": 14.7
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2668.71,
+      "solids": 15,
+      "checks": [
+        [
+          "Solid integrity",
+          "15 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "28d8613fa1ff22b286896fff4760c74356235eb528b9a9a886976d47ccb1b751",
+      "model_brief": "Make a header with 14 terminals across two rows and a centered keyway. Pitch 2.54 mm.",
+      "extraction": {
+        "pins": 14,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": true,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": "centered keyway"
+      },
+      "normalized": {
+        "pins": 14,
+        "rows": 2,
+        "pitch": 2.54,
+        "keyed": true
+      },
+      "guard": "passed",
+      "elapsed_ms": 2670.24
+    }
+  ],
+  "replayed_from": "qwen-paraphrases.json",
+  "new_model_calls": 0
+}

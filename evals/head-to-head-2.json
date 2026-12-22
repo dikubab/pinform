@@ -1,0 +1,97 @@
+[
+  {
+    "prompt": "Need a 2.54 mm header with 2 rows and 20 contacts, polarized.",
+    "want": {
+      "pins": 20,
+      "rows": 2,
+      "pitch": 2.54,
+      "keyed": true
+    }
+  },
+  {
+    "prompt": "Two-row connector, 8 terminals per row, 0.05 inch pitch, no keying slot.",
+    "want": {
+      "pins": 16,
+      "rows": 2,
+      "pitch": 1.27,
+      "keyed": false
+    }
+  },
+  {
+    "prompt": "Single row of 12, 2 mm pitch, solder tails of 4 mm.",
+    "want": {
+      "pins": 12,
+      "rows": 1,
+      "pitch": 2,
+      "tail": 4
+    }
+  },
+  {
+    "prompt": "Make me a 30-way dual-row header, 2.54 mm spacing, and drop the notch.",
+    "want": {
+      "pins": 30,
+      "rows": 2,
+      "pitch": 2.54,
+      "keyed": false
+    }
+  },
+  {
+    "prompt": "Shrouded header with 5 columns and 2 rows at 2.00 mm pitch.",
+    "want": {
+      "pins": 10,
+      "rows": 2,
+      "pitch": 2
+    }
+  },
+  {
+    "prompt": "I'm after a 24-position part in two rows, pitch 2.54 mm, shroud wall 1.2 mm, holes 1.15 mm.",
+    "want": {
+      "pins": 24,
+      "rows": 2,
+      "pitch": 2.54,
+      "wall": 1.2,
+      "hole": 1.15
+    }
+  },
+  {
+    "prompt": "Twenty contacts in a single line with 100 mil between them.",
+    "want": {
+      "pins": 20,
+      "rows": 1,
+      "pitch": 2.54
+    }
+  },
+  {
+    "prompt": "3 pins, one row, 2.54 mm pitch, key not needed.",
+    "want": {
+      "pins": 3,
+      "rows": 1,
+      "pitch": 2.54,
+      "keyed": false
+    }
+  },
+  {
+    "prompt": "18 pins, two rows, 2.54 mm pitch, snap-in retention clips.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "12 pins, two rows, 2 mm pitch, 3 mm stand-off from the board.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "16 pins in two rows, 2.54 mm pitch, black housing with a red stripe.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "10 pins, two rows, 2.54 mm pitch, pins 3 and 4 shorted together.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "14 pins, two rows, 3 mm pitch.",
+    "error": "constraints"
+  },
+  {
+    "prompt": "8 pins, two rows, 2.54 mm pitch, must carry 5 A continuous.",
+    "error": "interpretation"
+  }
+]

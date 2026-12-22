@@ -1,0 +1,816 @@
+{
+  "mode": "claude",
+  "started_utc": "2026-12-22T21:37:04.023938+00:00",
+  "cad_enabled": true,
+  "valid_matches": 6,
+  "valid_cases": 6,
+  "expected_rejections": 8,
+  "invalid_cases": 8,
+  "false_accepts": 0,
+  "provider_failures": 0,
+  "guarded": 0,
+  "structured_responses": 14,
+  "inference_median_ms": 1709.58,
+  "input_tokens": 24608,
+  "output_tokens": 1248,
+  "usd": 0.123392,
+  "total": 14,
+  "passed": 14,
+  "retrieval_hits": 0,
+  "retrieval_queries": 0,
+  "cad_builds": 6,
+  "cad_median_ms": 2445.575,
+  "cad_p95_ms": 3193.03,
+  "cases": [
+    {
+      "prompt": "I need a 20 pin shrouded header, two rows, 2.54 mm pitch, not keyed.",
+      "expected": {
+        "pins": 20,
+        "rows": 2,
+        "pitch": 2.54,
+        "keyed": false
+      },
+      "interpretation_ms": 3.54,
+      "actual": {
+        "pins": 20,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": false
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1768,
+        "output": 80,
+        "usd": 0.008672,
+        "inference_ms": 1717.2,
+        "provider": "anthropic"
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2862.02,
+      "solids": 21,
+      "checks": [
+        [
+          "Solid integrity",
+          "21 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "c72359eaaf28eed763b1aec39432f3c3c3bd4f4e8d095d4e92782a23259640c7",
+      "model_brief": "I need a 20 pin shrouded header, two rows, 2.54 mm pitch, not keyed.",
+      "extraction": {
+        "pins": 20,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": false,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": "not keyed"
+      },
+      "normalized": {
+        "pins": 20,
+        "rows": 2,
+        "pitch": 2.54,
+        "keyed": false
+      },
+      "guard": "passed",
+      "elapsed_ms": 2867.14
+    },
+    {
+      "prompt": "Dual row 12 pin header, 2.00 mm pitch, with no polarizing key.",
+      "expected": {
+        "pins": 12,
+        "rows": 2,
+        "pitch": 2,
+        "keyed": false
+      },
+      "interpretation_ms": 0.34,
+      "actual": {
+        "pins": 12,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1764,
+        "output": 82,
+        "usd": 0.008696,
+        "inference_ms": 1645.3,
+        "provider": "anthropic"
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2459.98,
+      "solids": 13,
+      "checks": [
+        [
+          "Solid integrity",
+          "13 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.193 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.10 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.50 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "6146af4808ef51658d7e3436f35d1e4742064171105c22f5a5d4344447541a82",
+      "model_brief": "Dual row 12 pin header, 2.00 mm pitch, with no polarizing key.",
+      "extraction": {
+        "pins": 12,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": false,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": "no polarizing key"
+      },
+      "normalized": {
+        "pins": 12,
+        "rows": 2,
+        "pitch": 2.0,
+        "keyed": false
+      },
+      "guard": "passed",
+      "elapsed_ms": 2461.28
+    },
+    {
+      "prompt": "A 2x5 header at 1.27 mm pitch, keyed, 3 mm solder tails.",
+      "expected": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 1.27,
+        "keyed": true,
+        "tail": 3
+      },
+      "interpretation_ms": 0.37,
+      "actual": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": 0.7,
+        "tail": 3.0,
+        "hole": 0.75,
+        "keyed": true
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1761,
+        "output": 79,
+        "usd": 0.008624,
+        "inference_ms": 1646.18,
+        "provider": "anthropic"
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2431.17,
+      "solids": 11,
+      "checks": [
+        [
+          "Solid integrity",
+          "11 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.184 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "0.52 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "0.87 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "207848b1ba3e5ac67dd490329d6f063e302d2d6b9694388cc366ba7944bcfde4",
+      "model_brief": "A (rows=2, pins_per_row=5) header at 1.27 mm pitch, keyed, 3 mm solder tails.",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": null,
+        "tail": 3.0,
+        "hole": null,
+        "keyed": true,
+        "clarification": null,
+        "pins_per_row": 5,
+        "key_phrase": "keyed"
+      },
+      "normalized": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 1.27,
+        "tail": 3.0,
+        "keyed": true
+      },
+      "guard": "passed",
+      "elapsed_ms": 2432.43
+    },
+    {
+      "prompt": "Single row header with 9 pins, 100 mil pitch and a 1.2 mm hole.",
+      "expected": {
+        "pins": 9,
+        "rows": 1,
+        "pitch": 2.54,
+        "hole": 1.2
+      },
+      "interpretation_ms": 0.36,
+      "actual": {
+        "pins": 9,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.2,
+        "keyed": true
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1767,
+        "output": 77,
+        "usd": 0.008608,
+        "inference_ms": 1647.53,
+        "provider": "anthropic"
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2388.81,
+      "solids": 10,
+      "checks": [
+        [
+          "Solid integrity",
+          "10 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.295 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.34 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "3a2229c3238a1448120c6583f5f7eccd2c44ff9cf3c634f3779c37d246967716",
+      "model_brief": "Single row header with 9 pins, 2.54 mm pitch and a 1.2 mm hole.",
+      "extraction": {
+        "pins": 9,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": 1.2,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "normalized": {
+        "pins": 9,
+        "rows": 1,
+        "pitch": 2.54,
+        "hole": 1.2
+      },
+      "guard": "passed",
+      "elapsed_ms": 2390.09
+    },
+    {
+      "prompt": "Two rows of 13 contacts, 2.54 mm pitch, 1.2 mm wall thickness, center keyway.",
+      "expected": {
+        "pins": 26,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.2,
+        "keyed": true
+      },
+      "interpretation_ms": 0.39,
+      "actual": {
+        "pins": 26,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.2,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1775,
+        "output": 82,
+        "usd": 0.00874,
+        "inference_ms": 1718.63,
+        "provider": "anthropic"
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 3193.03,
+      "solids": 27,
+      "checks": [
+        [
+          "Solid integrity",
+          "27 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "301ea1d83e292a223a548b0ed3dc682c2fd628b80f175e4303ae5fa85c3f87e8",
+      "model_brief": "Two rows of 13 contacts, 2.54 mm pitch, 1.2 mm wall thickness, center keyway.",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.2,
+        "tail": null,
+        "hole": null,
+        "keyed": true,
+        "clarification": null,
+        "pins_per_row": 13,
+        "key_phrase": "center keyway"
+      },
+      "normalized": {
+        "pins": 26,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.2,
+        "keyed": true
+      },
+      "guard": "passed",
+      "elapsed_ms": 3194.77
+    },
+    {
+      "prompt": "Please make a one-row, six-position vertical header on 2 mm spacing. Leave the key out.",
+      "expected": {
+        "pins": 6,
+        "rows": 1,
+        "pitch": 2,
+        "keyed": false
+      },
+      "interpretation_ms": 0.35,
+      "actual": {
+        "pins": 6,
+        "rows": 1,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1741,
+        "output": 82,
+        "usd": 0.008604,
+        "inference_ms": 1591.97,
+        "provider": "anthropic"
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2214.97,
+      "solids": 7,
+      "checks": [
+        [
+          "Solid integrity",
+          "7 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.193 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.10 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.50 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "427f9a8bb4be1caf058089a79e569d32549155ad4dcfd0283b60841ee78562d0",
+      "model_brief": "Please make a one-row, six-position vertical header on 2 mm spacing. Leave the key out.",
+      "extraction": {
+        "pins": null,
+        "rows": 1,
+        "pitch": 2.0,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": false,
+        "clarification": null,
+        "pins_per_row": 6,
+        "key_phrase": "Leave the key out"
+      },
+      "normalized": {
+        "pins": 6,
+        "rows": 1,
+        "pitch": 2.0,
+        "keyed": false
+      },
+      "guard": "passed",
+      "elapsed_ms": 2216.16
+    },
+    {
+      "prompt": "16 pins in two rows, 2.54 mm pitch, housing 12 mm tall.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Not built, because these can\u2019t be modeled: housing size (\u201ctall\u201d); 12 mm. Remove them from the brief or handle them separately.",
+      "match": true,
+      "model_brief": "16 pins in two rows, 2.54 mm pitch, housing 12 mm tall.",
+      "extraction": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1748,
+        "output": 75,
+        "usd": 0.008492,
+        "inference_ms": 1701.95,
+        "provider": "anthropic"
+      },
+      "normalized": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54
+      },
+      "guard": "passed",
+      "elapsed_ms": 0.37
+    },
+    {
+      "prompt": "16 pins in two rows, 2.54 mm pitch, with pins 1.0 mm square.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Not built, because these can\u2019t be modeled: 1 mm. Remove them from the brief or handle them separately.",
+      "match": true,
+      "model_brief": "16 pins in two rows, 2.54 mm pitch, with pins 1.0 mm square.",
+      "extraction": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1766,
+        "output": 75,
+        "usd": 0.008564,
+        "inference_ms": 1622.48,
+        "provider": "anthropic"
+      },
+      "normalized": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54
+      },
+      "guard": "passed",
+      "elapsed_ms": 0.17
+    },
+    {
+      "prompt": "16 pin header with 2 rows, 2.54 mm pitch, rated for 10 amps, and mounting ears.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "The brief requests mounting ears and a 10 amp rating, which are outside the supported vertical shrouded male header fields. Should the header be generated without mounting ears and without a verified current rating?",
+      "match": true,
+      "model_brief": "16 pin header with 2 rows, 2.54 mm pitch, rated for 10 amps, and mounting ears.",
+      "extraction": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": "The brief requests mounting ears and a 10 amp rating, which are outside the supported vertical shrouded male header fields. Should the header be generated without mounting ears and without a verified current rating?",
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1757,
+        "output": 135,
+        "usd": 0.009728,
+        "inference_ms": 2203.16,
+        "provider": "anthropic"
+      },
+      "normalized": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "clarification": "The brief requests mounting ears and a 10 amp rating, which are outside the supported vertical shrouded male header fields. Should the header be generated without mounting ears and without a verified current rating?"
+      },
+      "elapsed_ms": 0.07
+    },
+    {
+      "prompt": "Three rows of 8 pins at 2.54 mm pitch.",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Choose one or two rows and valid numeric dimensions.",
+      "match": true,
+      "model_brief": "Three rows of 8 pins at 2.54 mm pitch.",
+      "extraction": {
+        "pins": null,
+        "rows": 3,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 8,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1740,
+        "output": 75,
+        "usd": 0.00846,
+        "inference_ms": 1780.08,
+        "provider": "anthropic"
+      },
+      "normalized": {
+        "pins": 24,
+        "rows": 3,
+        "pitch": 2.54
+      },
+      "guard": "passed",
+      "elapsed_ms": 0.18
+    },
+    {
+      "prompt": "A 16 pin right angle header, two rows, 2.54 mm pitch.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "The brief asks for a right angle header, but only vertical shrouded male headers are supported. Is a vertical shrouded male header acceptable instead?",
+      "match": true,
+      "model_brief": "A 16 pin right angle header, two rows, 2.54 mm pitch.",
+      "extraction": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": "The brief asks for a right angle header, but only vertical shrouded male headers are supported. Is a vertical shrouded male header acceptable instead?",
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1760,
+        "output": 121,
+        "usd": 0.00946,
+        "inference_ms": 2048.56,
+        "provider": "anthropic"
+      },
+      "normalized": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "clarification": "The brief asks for a right angle header, but only vertical shrouded male headers are supported. Is a vertical shrouded male header acceptable instead?"
+      },
+      "elapsed_ms": 0.06
+    },
+    {
+      "prompt": "15 pins in two rows, 2.54 mm pitch.",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Use 2\u201320 pins per row with an equal number in each row.",
+      "match": true,
+      "model_brief": "15 pins in two rows, 2.54 mm pitch.",
+      "extraction": {
+        "pins": 15,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1754,
+        "output": 75,
+        "usd": 0.008516,
+        "inference_ms": 1728.33,
+        "provider": "anthropic"
+      },
+      "normalized": {
+        "pins": 15,
+        "rows": 2,
+        "pitch": 2.54
+      },
+      "guard": "passed",
+      "elapsed_ms": 0.16
+    },
+    {
+      "prompt": "24 pins in a 2x10 grid, 2.54 mm pitch.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "The stated total and the grid disagree.",
+      "match": true,
+      "model_brief": "24 pins in a (rows=2, pins_per_row=10) grid, 2.54 mm pitch.",
+      "extraction": {
+        "pins": 24,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": "The brief states 24 total pins, but a grid of 2 rows with 10 pins per row does not match that total. Should the header have 24 pins in total, or 2 rows of 10 pins?",
+        "pins_per_row": 10,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1753,
+        "output": 135,
+        "usd": 0.009712,
+        "inference_ms": 2005.97,
+        "provider": "anthropic"
+      },
+      "elapsed_ms": 0.06
+    },
+    {
+      "prompt": "16 pins, two rows, 2.50 mm pitch.",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Select a supported pitch of 1.27, 2.00 or 2.54 mm.",
+      "match": true,
+      "model_brief": "16 pins, two rows, 2.50 mm pitch.",
+      "extraction": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.5,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "claude-opus-5-6",
+        "input": 1754,
+        "output": 75,
+        "usd": 0.008516,
+        "inference_ms": 1663.04,
+        "provider": "anthropic"
+      },
+      "normalized": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.5
+      },
+      "guard": "passed",
+      "elapsed_ms": 0.12
+    }
+  ],
+  "replayed_from": "claude-requirements.json",
+  "new_model_calls": 0
+}

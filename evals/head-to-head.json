@@ -1,0 +1,99 @@
+[
+  {
+    "prompt": "We ran out of a 2.54 mm part: two rows, twelve positions altogether, keyed.",
+    "want": {
+      "pins": 12,
+      "rows": 2,
+      "pitch": 2.54,
+      "keyed": true
+    }
+  },
+  {
+    "prompt": "Single-row strip, 5 positions, 100 mil centres, tails 2.8 mm long, keyway left off.",
+    "want": {
+      "pins": 5,
+      "rows": 1,
+      "pitch": 2.54,
+      "tail": 2.8,
+      "keyed": false
+    }
+  },
+  {
+    "prompt": "Give me 26 contacts in a double row, spacing 1.27 mm, PCB holes drilled to 0.8 mm.",
+    "want": {
+      "pins": 26,
+      "rows": 2,
+      "pitch": 1.27,
+      "hole": 0.8
+    }
+  },
+  {
+    "prompt": "Header for a motor driver: 2 rows, 4 pins each, 2.54 mm pitch, walls 1.3 mm thick.",
+    "want": {
+      "pins": 8,
+      "rows": 2,
+      "pitch": 2.54,
+      "wall": 1.3
+    }
+  },
+  {
+    "prompt": "I want a boxed header, ten way, two row, 2 mm pitch, with the polarizing notch.",
+    "want": {
+      "pins": 10,
+      "rows": 2,
+      "pitch": 2,
+      "keyed": true
+    }
+  },
+  {
+    "prompt": "Thirty-four pins over two rows, 0.1 inch pitch.",
+    "want": {
+      "pins": 34,
+      "rows": 2,
+      "pitch": 2.54
+    }
+  },
+  {
+    "prompt": "One row. Nine terminals. Pitch 2.54 mm. Solder tails 3.5 mm. Don't key it.",
+    "want": {
+      "pins": 9,
+      "rows": 1,
+      "pitch": 2.54,
+      "tail": 3.5,
+      "keyed": false
+    }
+  },
+  {
+    "prompt": "2x6 header, 2 mm pitch, 1 mm wall, otherwise standard.",
+    "want": {
+      "pins": 12,
+      "rows": 2,
+      "pitch": 2,
+      "wall": 1
+    }
+  },
+  {
+    "prompt": "12 pins, two rows, 2.54 mm pitch, plus a 4 mm mating length.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "16 pins, two rows, 2 mm pitch, surface mount.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "20 pins, two rows, 2.54 mm pitch, with friction ridges on the outside.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "10 pins in two rows, 2.54 mm pitch, contacts made from beryllium copper.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "Female socket, 8 positions, single row, 2.54 mm pitch.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "7 pins in two rows at 2 mm pitch.",
+    "error": "constraints"
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "prompt": "Make an 18-position dual-row header at 2 mm pitch; skip the keyway.",
+    "want": {
+      "pins": 18,
+      "rows": 2,
+      "pitch": 2,
+      "keyed": false
+    }
+  },
+  {
+    "prompt": "Eleven pins in one row, 2.54 mm pitch, keyway not needed, 4.2 mm tails.",
+    "want": {
+      "pins": 11,
+      "rows": 1,
+      "pitch": 2.54,
+      "keyed": false,
+      "tail": 4.2
+    }
+  },
+  {
+    "prompt": "2 x 12 shrouded header, 1.27 mm pitch, 0.8 mm walls, notch in the centre.",
+    "want": {
+      "pins": 24,
+      "rows": 2,
+      "pitch": 1.27,
+      "wall": 0.8,
+      "keyed": true
+    }
+  },
+  {
+    "prompt": "A 10 pin two-row header at 2.54 mm pitch. It must not have a polarisation slot.",
+    "want": {
+      "pins": 10,
+      "rows": 2,
+      "pitch": 2.54,
+      "keyed": false
+    }
+  },
+  {
+    "prompt": "8 pins in a single row, 2.54 mm pitch, no latch, keyed.",
+    "want": {
+      "pins": 8,
+      "rows": 1,
+      "pitch": 2.54,
+      "keyed": true
+    }
+  },
+  {
+    "prompt": "20 pins, two rows, 2.54 mm pitch, gold plated contacts.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "14 pins, dual row, 2 mm pitch, board lock pegs at each end.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "30 contacts in two rows, 2.54 mm pitch, 6 mm mating length.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "12 pins, two rows, 2.54 mm pitch, operating at 125 °C.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "2x8 header, 2.54 mm pitch, pin 5 removed.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "24 pins, two rows, 2 mm pitch, housing must be glass filled.",
+    "error": "interpretation"
+  },
+  {
+    "prompt": "16 pins, two rows, 2.54 mm pitch, with hooks to hold the plug.",
+    "error": "interpretation"
+  }
+]

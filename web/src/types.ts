@@ -29,6 +29,7 @@ export type Model = {
   volume: number;
   checks: string[][];
   defaults: string[];
+  unused?: string[];
   evidence: Doc[];
   hits: Doc[];
   reviews: Review[];

@@ -65,7 +65,7 @@ Use rows × columns and label each dimension. Bare unitless named dimensions are
 flowchart LR
     library[Scoped PDF / text sources] --> retrieval[BM25 retrieval]
     brief[Design brief] --> retrieval
-    retrieval --> model[Qwen / Ollama]
+    retrieval --> model[Qwen local or Claude opt-in]
     brief --> rules[Local extraction]
     model --> spec[Typed parameters]
     rules --> spec
@@ -80,7 +80,7 @@ flowchart LR
 ```
 
 - [Source ingestion](pinform/knowledge.py) reads administrator-selected Markdown, text or text-based PDF pages. It chunks paragraphs, hashes each file and ranks terms with BM25. Scanned PDFs need OCR upstream. Keyword retrieval supplies candidate context. Canonical document IDs then select the applicable series and rule sheets. Keep the series sheet's five decimal mm values in the documented order. The housing and QA limits are implemented in Python and must be reviewed alongside rule changes.
-- [Interpretation](pinform/design.py) supports offline patterns or an opt-in schema-constrained LLM. [Qwen](pinform/ollama.py) uses [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs) with a Pydantic schema. It receives retrieved pitch equivalences. The resolver supplies nominal hole, wall and tail values after extraction. Python expands numeric grids into labeled fields and converts mils to mm. It multiplies row and column counts and checks the proposal against the original text. The deterministic guard rejects conflicts in recognized fields. The model can propose values only. Python chooses the allowed CAD operations. Novel phrasing, qualifiers and unsupported features can still be missed. Compare the brief against the resulting parameters.
+- [Interpretation](pinform/design.py) supports offline patterns or an opt-in schema-constrained LLM. [Qwen](pinform/ollama.py) uses [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs) with a Pydantic schema. It receives retrieved pitch equivalences. The resolver supplies nominal hole, wall and tail values after extraction. Python expands numeric grids into labeled fields and converts mils to mm. It multiplies row and column counts and checks the proposal against the original text. The deterministic guard rejects conflicts in recognized fields. The model can propose values only. Python chooses the allowed CAD operations. [Coverage checks](pinform/coverage.py) stop the build when a number or a known unsupported feature is left over, or when the model proposes a dimension the brief does not name. Other unfamiliar words do not stop the build. They are listed in the app as “not used”. Compare the brief against the resulting parameters.
 - [Geometry](pinform/cad.py) creates the pocket, wall, keyway, end channels, reinforcement rails, index mark, through apertures and patterned chamfered contacts. It tessellates the same objects used to write the assembly. The JSON spec is the editable source. STEP carries named parts and solids, STL carries a mesh.
 - [Review service](pinform/api.py) serializes CAD builds in a single process. It publishes a revision by renaming a completed temporary directory. The browser shows the latest successful build, its parent, sources, overrides, timing and append-only review entries. A review records a decision without authorizing manufacturing.
 - [Regression runner](pinform/evaluate.py) checks retrieval, expected fields or rejection stage, and optionally geometry. See [cases](evals/cases.json). The API classifies provider, interpretation, retrieval, constraint and CAD issues separately.
@@ -114,9 +114,26 @@ python -m pinform.evaluate --cases .pinform/feedback.json --cad
 
 The utility copies only target parameters and the derived series ID alongside your replacement text. Confirm the text and dimensions are safe to share before promoting a case.
 
+## Optional Claude engine
+
+Claude Opus 5.6 can read the brief in place of Qwen. It gets the same instructions and fields, and its answer passes the same checks. It is off by default, because it sends the brief and public pitch equivalences to Anthropic and uses paid API credit.
+
+Sign in once with `ant auth login`, or set `ANTHROPIC_API_KEY` ([setup](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)). Then start the app with Claude enabled and choose **Claude Opus 5.6 · Cloud** under the brief.
+
+```sh
+PINFORM_CLAUDE=1 ./demo.command
+```
+
+The [adapter](pinform/claude.py) uses structured outputs at low effort. If Claude declines a brief, the API may retry it on another Claude model. Run details shows which model answered and the estimated cost at list price. This model requires 30-day data retention, so use only briefs you may share. Lab scope blocks it. Unit tests run the real SDK against a fake network. On 14 new synthetic briefs, Claude handled 14 correctly and Qwen 12. On an earlier 80, before the rule checks were improved, they handled 74 and 69 ([comparison](evals/README.md#claude-and-qwen-compared)). Claude cost about 0.9 cents a brief.
+
+```sh
+# Paid, one request per case
+PINFORM_CLAUDE=1 python -m pinform.evaluate --mode claude --cad --out .pinform/claude.json
+```
+
 ## Optional OpenAI adapter
 
-Set `OPENAI_API_KEY` through your environment or secret manager and set `PINFORM_REMOTE=1` before launch. Select OpenAI in the engine menu to send a brief and retrieved public chunks to OpenAI. Use only authorized inputs. The server uses [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) with a Pydantic schema. `PINFORM_MODEL` defaults to `gpt-4.1-mini`. Choose a compatible model available to your account. Unit tests use mocked providers. The published live evaluations use Qwen. The OpenAI adapter has no live evaluation here.
+Set `OPENAI_API_KEY` through your environment or secret manager and set `PINFORM_REMOTE=1` before launch. Select OpenAI in the engine menu to send a brief and retrieved public chunks to OpenAI. Use only authorized inputs. The server uses [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) with a Pydantic schema. `PINFORM_MODEL` defaults to `gpt-4.1-mini`. Choose a compatible model available to your account. Unit tests use mocked providers. The published live evaluations use Qwen and Claude. The OpenAI adapter has no live evaluation here.
 
 ```sh
 # Optional paid evaluation, one remote request per case
@@ -127,11 +144,11 @@ Set `INPUT_USD_M` and `OUTPUT_USD_M` to the applicable USD rates per million tok
 
 ## Data and deployment boundary
 
-Run one process on loopback. This is a single-user demo with no user authentication. The default scope includes direct files in `library/`. `PINFORM_SCOPE=lab` also reads `library/lab/`, disables both model adapters in the API and isolates history by scope. The lab sample is synthetic. Scope is an operator setting. Anyone who can access the same instance can see its history.
+Run one process on loopback. This is a single-user demo with no user authentication. The default scope includes direct files in `library/`. `PINFORM_SCOPE=lab` also reads `library/lab/`, disables all model adapters in the API and isolates history by scope. The lab sample is synthetic. Scope is an operator setting. Anyone who can access the same instance can see its history.
 
 Prompts, retrieved text, models and notes live unencrypted under `.pinform/<scope>/` unless `PINFORM_DATA` changes the root. Keep real product data out of this repo and the demo. Treat JSON exports and evaluation reports as sensitive. For a shared pilot, implement identity, per-document and per-revision authorization, retention policies, encrypted storage, auditable access and isolated CAD workers with resource limits.
 
-The included Dockerfile builds the UI and runs one non-root service. The CI workflow builds and tests the source on Linux. These configurations are provided for reproduction. Local verification used native macOS. The container supports rules and optionally OpenAI. Use the native launch for Ollama because the model endpoint is fixed to loopback.
+The included Dockerfile builds the UI and runs one non-root service. The CI workflow builds and tests the source on Linux. These configurations are provided for reproduction. Local verification used native macOS. The container supports rules and, with an API key, Claude or OpenAI. Use the native launch for Ollama because the model endpoint is fixed to loopback.
 
 ```sh
 docker build -t pinform .

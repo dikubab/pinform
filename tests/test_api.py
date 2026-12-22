@@ -70,7 +70,7 @@ def test_boundaries(client):
 
 def test_lab_scope_never_sends_to_llm(client, monkeypatch):
     monkeypatch.setattr(api, "scope", "lab")
-    for mode in ("ollama", "openai"):
+    for mode in ("ollama", "openai", "claude"):
         assert (
             client.post(
                 "/api/designs", json={"prompt": "8 pins", "mode": mode}

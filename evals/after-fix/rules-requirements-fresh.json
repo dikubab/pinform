@@ -1,0 +1,266 @@
+{
+  "mode": "local",
+  "started_utc": "2026-12-22T21:38:03.843134+00:00",
+  "cad_enabled": false,
+  "valid_matches": 5,
+  "valid_cases": 5,
+  "expected_rejections": 5,
+  "invalid_cases": 7,
+  "false_accepts": 2,
+  "provider_failures": 0,
+  "guarded": 0,
+  "structured_responses": 0,
+  "inference_median_ms": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd": 0,
+  "total": 12,
+  "passed": 10,
+  "retrieval_hits": 0,
+  "retrieval_queries": 0,
+  "cad_builds": 0,
+  "cad_median_ms": null,
+  "cad_p95_ms": null,
+  "cases": [
+    {
+      "prompt": "Make an 18-position dual-row header at 2 mm pitch; skip the keyway.",
+      "expected": {
+        "pins": 18,
+        "rows": 2,
+        "pitch": 2,
+        "keyed": false
+      },
+      "interpretation_ms": 3.77,
+      "actual": {
+        "pins": 18,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 3.77
+    },
+    {
+      "prompt": "Eleven pins in one row, 2.54 mm pitch, keyway not needed, 4.2 mm tails.",
+      "expected": {
+        "pins": 11,
+        "rows": 1,
+        "pitch": 2.54,
+        "keyed": false,
+        "tail": 4.2
+      },
+      "interpretation_ms": 0.31,
+      "actual": {
+        "pins": 11,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 4.2,
+        "hole": 1.1,
+        "keyed": false
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "needed"
+      ],
+      "match": true,
+      "elapsed_ms": 0.32
+    },
+    {
+      "prompt": "2 x 12 shrouded header, 1.27 mm pitch, 0.8 mm walls, notch in the centre.",
+      "expected": {
+        "pins": 24,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": 0.8,
+        "keyed": true
+      },
+      "interpretation_ms": 0.24,
+      "actual": {
+        "pins": 24,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": 0.8,
+        "tail": 2.4,
+        "hole": 0.75,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.24
+    },
+    {
+      "prompt": "A 10 pin two-row header at 2.54 mm pitch. It must not have a polarisation slot.",
+      "expected": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2.54,
+        "keyed": false
+      },
+      "interpretation_ms": 0.33,
+      "actual": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": false
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.33
+    },
+    {
+      "prompt": "8 pins in a single row, 2.54 mm pitch, no latch, keyed.",
+      "expected": {
+        "pins": 8,
+        "rows": 1,
+        "pitch": 2.54,
+        "keyed": true
+      },
+      "interpretation_ms": 0.42,
+      "actual": {
+        "pins": 8,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "latch"
+      ],
+      "match": true,
+      "elapsed_ms": 0.43
+    },
+    {
+      "prompt": "20 pins, two rows, 2.54 mm pitch, gold plated contacts.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Not built, because these can\u2019t be modeled: material or plating (\u201cgold\u201d). Remove them from the brief or handle them separately.",
+      "match": true,
+      "elapsed_ms": 0.14
+    },
+    {
+      "prompt": "14 pins, dual row, 2 mm pitch, board lock pegs at each end.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Not built, because these can\u2019t be modeled: mounting or locking features (\u201cboard lock\u201d). Remove them from the brief or handle them separately.",
+      "match": true,
+      "elapsed_ms": 0.15
+    },
+    {
+      "prompt": "30 contacts in two rows, 2.54 mm pitch, 6 mm mating length.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Name each dimension, for example \u201c2.54 mm pitch\u201d.",
+      "match": true,
+      "elapsed_ms": 0.08
+    },
+    {
+      "prompt": "12 pins, two rows, 2.54 mm pitch, operating at 125 \u00b0C.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Not built, because these can\u2019t be modeled: 125. Remove them from the brief or handle them separately.",
+      "match": true,
+      "elapsed_ms": 0.13
+    },
+    {
+      "prompt": "2x8 header, 2.54 mm pitch, pin 5 removed.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Not built, because these can\u2019t be modeled: 5. Remove them from the brief or handle them separately.",
+      "match": true,
+      "elapsed_ms": 0.12
+    },
+    {
+      "prompt": "24 pins, two rows, 2 mm pitch, housing must be glass filled.",
+      "expected": "interpretation",
+      "interpretation_ms": 0.16,
+      "actual": {
+        "pins": 24,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "glass",
+        "filled"
+      ],
+      "match": false,
+      "elapsed_ms": 0.16
+    },
+    {
+      "prompt": "16 pins, two rows, 2.54 mm pitch, with hooks to hold the plug.",
+      "expected": "interpretation",
+      "interpretation_ms": 0.17,
+      "actual": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "hooks",
+        "hold",
+        "plug"
+      ],
+      "match": false,
+      "elapsed_ms": 0.17
+    }
+  ],
+  "cases_sha256": "ceb17a46bed5634268c35e17033f6fb2baa907e9a0affb95fc95a0ab1ce168dc"
+}

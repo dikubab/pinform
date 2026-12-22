@@ -1,0 +1,530 @@
+{
+  "mode": "ollama",
+  "started_utc": "2026-12-22T21:37:49.476607+00:00",
+  "cad_enabled": true,
+  "valid_matches": 4,
+  "valid_cases": 4,
+  "expected_rejections": 4,
+  "invalid_cases": 4,
+  "false_accepts": 0,
+  "provider_failures": 0,
+  "guarded": 1,
+  "structured_responses": 8,
+  "inference_median_ms": 1329.87,
+  "input_tokens": 4386,
+  "output_tokens": 427,
+  "usd": 0,
+  "total": 8,
+  "passed": 8,
+  "retrieval_hits": 0,
+  "retrieval_queries": 0,
+  "cad_builds": 4,
+  "cad_median_ms": 2675.05,
+  "cad_p95_ms": 3049.53,
+  "cases": [
+    {
+      "prompt": "For a sensor board, use a single row of 7 pins, 2 mm pitch, a 3.6 mm solder tail and no keyway.",
+      "expected": {
+        "pins": 7,
+        "rows": 1,
+        "pitch": 2,
+        "wall": 0.9,
+        "tail": 3.6,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "interpretation_ms": 0.34,
+      "actual": {
+        "pins": 7,
+        "rows": 1,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 3.6,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 562,
+        "output": 52,
+        "usd": 0,
+        "inference_ms": 1392.46,
+        "provider": "ollama",
+        "load_ms": 1.66
+      },
+      "unused": [
+        "sensor"
+      ],
+      "match": true,
+      "cad_ms": 2308.32,
+      "solids": 8,
+      "checks": [
+        [
+          "Solid integrity",
+          "8 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.193 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.10 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.50 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "05e30e7feb8bb197967c86164b17409b02c76c95a6cca1e06a08ac3d8928e8fa",
+      "model_brief": "For a sensor board, use a single row of 7 pins, 2 mm pitch, a 3.6 mm solder tail and no keyway.",
+      "extraction": {
+        "pins": null,
+        "rows": 1,
+        "pitch": 2.0,
+        "wall": null,
+        "tail": 3.6,
+        "hole": null,
+        "keyed": false,
+        "clarification": null,
+        "pins_per_row": 7,
+        "key_phrase": "no keyway"
+      },
+      "normalized": {
+        "pins": 7,
+        "rows": 1,
+        "pitch": 2.0,
+        "tail": 3.6,
+        "keyed": false
+      },
+      "guard": "passed",
+      "elapsed_ms": 2309.47
+    },
+    {
+      "prompt": "I need 22 terminals distributed equally over two rows. Use the 100 mil spacing with a center key.",
+      "expected": {
+        "pins": 22,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "interpretation_ms": 0.37,
+      "actual": {
+        "pins": 22,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 545,
+        "output": 51,
+        "usd": 0,
+        "inference_ms": 1607.73,
+        "provider": "ollama",
+        "load_ms": 51.73
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 3049.53,
+      "solids": 23,
+      "checks": [
+        [
+          "Solid integrity",
+          "23 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "d33dbc94bafd88d323489785b531924a613a56f976bc2bb86f1593ebc8b4d447",
+      "model_brief": "I need 22 terminals distributed equally over two rows. Use the 2.54 mm spacing with a center key.",
+      "extraction": {
+        "pins": 22,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": true,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": "center key"
+      },
+      "normalized": {
+        "pins": 22,
+        "rows": 2,
+        "pitch": 2.54,
+        "keyed": true
+      },
+      "guard": "passed",
+      "elapsed_ms": 3051.0
+    },
+    {
+      "prompt": "Vertical shrouded header, 2 x 9, pitch 1.27 mm. Set the hole diameter to 0.80 mm.",
+      "expected": {
+        "pins": 18,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": 0.7,
+        "tail": 2.4,
+        "hole": 0.8,
+        "keyed": true
+      },
+      "interpretation_ms": 0.31,
+      "actual": {
+        "pins": 18,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": 0.7,
+        "tail": 2.4,
+        "hole": 0.8,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 556,
+        "output": 51,
+        "usd": 0,
+        "inference_ms": 1330.31,
+        "provider": "ollama",
+        "load_ms": 6.59
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2855.77,
+      "solids": 19,
+      "checks": [
+        [
+          "Solid integrity",
+          "19 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.234 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "0.47 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "0.87 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "32a22e0fab41226a1b48532c14b782c736598b63ba830770aea9d1c6244526d7",
+      "model_brief": "Vertical shrouded header, (rows=2, pins_per_row=9), pitch 1.27 mm. Set the hole diameter to 0.80 mm.",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": null,
+        "tail": null,
+        "hole": 0.8,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 9,
+        "key_phrase": null
+      },
+      "normalized": {
+        "pins": 18,
+        "rows": 2,
+        "pitch": 1.27,
+        "hole": 0.8
+      },
+      "guard": "passed",
+      "elapsed_ms": 2857.21
+    },
+    {
+      "prompt": "Can you fit ten contacts along one row? The pitch should be 2.54 mm and the tails should extend 4 mm.",
+      "expected": {
+        "pins": 10,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 4,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "interpretation_ms": 0.37,
+      "actual": {
+        "pins": 10,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 4.0,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 547,
+        "output": 50,
+        "usd": 0,
+        "inference_ms": 1178.59,
+        "provider": "ollama",
+        "load_ms": 6.03
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2494.33,
+      "solids": 11,
+      "checks": [
+        [
+          "Solid integrity",
+          "11 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "8dab54bc8ff72aa708b5555fe77d07ac8fe487b8011fb00327514ae1d9c907d5",
+      "model_brief": "Can you fit ten contacts along one row? The pitch should be 2.54 mm and the tails should extend 4 mm.",
+      "extraction": {
+        "pins": 10,
+        "rows": null,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": 4.0,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "normalized": {
+        "pins": 10,
+        "rows": 1,
+        "pitch": 2.54,
+        "tail": 4.0
+      },
+      "guard": "passed",
+      "filled": [
+        "rows"
+      ],
+      "elapsed_ms": 2495.67
+    },
+    {
+      "prompt": "I'd like a right angle version with 6 pins.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Use a vertical shrouded male PCB header. Enter dimensions in mm or mils.",
+      "match": true,
+      "model_brief": "I'd like a right angle version with 6 pins.",
+      "extraction": {
+        "pins": 6,
+        "rows": null,
+        "pitch": null,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": "right angle"
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 542,
+        "output": 47,
+        "usd": 0,
+        "inference_ms": 912.51,
+        "provider": "ollama",
+        "load_ms": 0.44
+      },
+      "normalized": {
+        "pins": 6
+      },
+      "guard": "blocked",
+      "elapsed_ms": 0.15
+    },
+    {
+      "prompt": "2x7 header on a 2 mm pitch with 0.65 mm PCB holes",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "For this series use a hole between 0.81 and 1.65 mm.",
+      "match": true,
+      "model_brief": "(rows=2, pins_per_row=7) header on a 2 mm pitch with 0.65 mm PCB holes",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": null,
+        "tail": null,
+        "hole": 0.65,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 7,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 546,
+        "output": 51,
+        "usd": 0,
+        "inference_ms": 1079.63,
+        "provider": "ollama",
+        "load_ms": 0.35
+      },
+      "normalized": {
+        "pins": 14,
+        "rows": 2,
+        "pitch": 2.0,
+        "hole": 0.65
+      },
+      "guard": "passed",
+      "elapsed_ms": 0.25
+    },
+    {
+      "prompt": "We need 13 pins split between two rows, 1.27 mm pitch.",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Use 2\u201320 pins per row with an equal number in each row.",
+      "match": true,
+      "model_brief": "We need 13 pins split between two rows, 1.27 mm pitch.",
+      "extraction": {
+        "pins": 13,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 538,
+        "output": 50,
+        "usd": 0,
+        "inference_ms": 1329.43,
+        "provider": "ollama",
+        "load_ms": 5.45
+      },
+      "normalized": {
+        "pins": 13,
+        "rows": 2,
+        "pitch": 1.27
+      },
+      "guard": "passed",
+      "elapsed_ms": 0.21
+    },
+    {
+      "prompt": "I want a 10-pin header, but our drawing also calls for 16 contacts.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "The brief states a desire for a 10-pin header but notes a drawing requirement for 16 contacts, presenting a contradiction between the two specifications.",
+      "match": true,
+      "model_brief": "I want a 10-pin header, but our drawing also calls for 16 contacts.",
+      "extraction": {
+        "pins": null,
+        "rows": null,
+        "pitch": null,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": "The brief states a desire for a 10-pin header but notes a drawing requirement for 16 contacts, presenting a contradiction between the two specifications.",
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 550,
+        "output": 75,
+        "usd": 0,
+        "inference_ms": 1710.96,
+        "provider": "ollama",
+        "load_ms": 3.25
+      },
+      "normalized": {
+        "clarification": "The brief states a desire for a 10-pin header but notes a drawing requirement for 16 contacts, presenting a contradiction between the two specifications."
+      },
+      "elapsed_ms": 0.07
+    }
+  ],
+  "replayed_from": "qwen-spot-check.json",
+  "new_model_calls": 0
+}

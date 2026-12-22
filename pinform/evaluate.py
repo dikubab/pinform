@@ -35,7 +35,9 @@ def evaluate(cases, mode, cad):
             result = interpret(prompt, docs, mode=mode, trace=trace)
             row["interpretation_ms"] = result["interpretation_ms"]
             actual = result["spec"]
-            row.update(actual=actual, usage=result["usage"])
+            row.update(
+                actual=actual, usage=result["usage"], unused=result["unused"]
+            )
             row["match"] = "want" in case and all(
                 actual[k] == v for k, v in case.get("want", {}).items()
             )
@@ -80,6 +82,7 @@ def evaluate(cases, mode, cad):
         inference_median_ms=round(statistics.median(times), 2) if times else None,
         input_tokens=sum(r.get("usage", {}).get("input", 0) for r in rows),
         output_tokens=sum(r.get("usage", {}).get("output", 0) for r in rows),
+        usd=round(sum(r.get("usage", {}).get("usd") or 0 for r in rows), 6),
         total=len(rows),
         passed=sum(r["match"] for r in rows),
         retrieval_hits=sum(r.get("hit_at_3", 0) for r in rows),
@@ -97,7 +100,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cad", action="store_true")
     parser.add_argument(
-        "--mode", choices=["local", "openai", "ollama"], default="local"
+        "--mode", choices=["local", "openai", "ollama", "claude"], default="local"
     )
     parser.add_argument("--cases", type=Path, default=Path("evals/cases.json"))
     parser.add_argument("--out", type=Path, default=Path("report.json"))
@@ -108,12 +111,17 @@ def main():
         or os.getenv("PINFORM_SCOPE") == "lab"
     ):
         parser.error("Explicit public remote configuration required.")
+    if args.mode == "claude" and (
+        os.getenv("PINFORM_CLAUDE") != "1" or os.getenv("PINFORM_SCOPE") == "lab"
+    ):
+        parser.error("Set PINFORM_CLAUDE=1 with public scope. This spends API credit.")
     report = evaluate(json.loads(args.cases.read_text()), args.mode, args.cad)
     report["cases_sha256"] = hashlib.sha256(args.cases.read_bytes()).hexdigest()
-    if args.mode == "ollama":
-        from .ollama import MODEL, SYSTEM
+    if args.mode in ("ollama", "claude"):
+        from . import claude, ollama
+        from .ollama import SYSTEM
 
-        report["model"] = MODEL
+        report["model"] = (claude if args.mode == "claude" else ollama).MODEL
         report["instructions_sha256"] = hashlib.sha256(SYSTEM.encode()).hexdigest()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2))

@@ -1,0 +1,490 @@
+{
+  "mode": "local",
+  "started_utc": "2026-12-22T21:38:03.277585+00:00",
+  "cad_enabled": false,
+  "valid_matches": 12,
+  "valid_cases": 12,
+  "expected_rejections": 14,
+  "invalid_cases": 14,
+  "false_accepts": 0,
+  "provider_failures": 0,
+  "guarded": 0,
+  "structured_responses": 0,
+  "inference_median_ms": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd": 0,
+  "total": 26,
+  "passed": 26,
+  "retrieval_hits": 10,
+  "retrieval_queries": 10,
+  "cad_builds": 0,
+  "cad_median_ms": null,
+  "cad_p95_ms": null,
+  "cases": [
+    {
+      "prompt": "Design a 16-pin shrouded PCB header with two rows, 2.54 mm pitch, and a centered keyway.",
+      "expected": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "keyed": true,
+        "hole": 1.1,
+        "tail": 3.2,
+        "wall": 1.1
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 3.42,
+      "actual": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 3.42
+    },
+    {
+      "prompt": "Create a compact 2 \u00d7 5 header with 2 mm pitch, 3 mm tails and no keyway.",
+      "expected": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2,
+        "tail": 3,
+        "keyed": false,
+        "hole": 0.9,
+        "wall": 0.9
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 0.29,
+      "actual": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 3.0,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.3
+    },
+    {
+      "prompt": "Make a 12-pin single-row vertical header at 1.27 mm pitch with a center keyway.",
+      "expected": {
+        "pins": 12,
+        "rows": 1,
+        "pitch": 1.27,
+        "keyed": true,
+        "hole": 0.75,
+        "wall": 0.7,
+        "tail": 2.4
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 0.21,
+      "actual": {
+        "pins": 12,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": 0.7,
+        "tail": 2.4,
+        "hole": 0.75,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.22
+    },
+    {
+      "prompt": "Two rows of eight contacts. 100 mil pitch.",
+      "expected": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 0.21,
+      "actual": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.21
+    },
+    {
+      "prompt": "2x3 header with 50 mil pitch and 2 mm tails",
+      "expected": {
+        "pins": 6,
+        "rows": 2,
+        "pitch": 1.27,
+        "tail": 2
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 0.19,
+      "actual": {
+        "pins": 6,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": 0.7,
+        "tail": 2.0,
+        "hole": 0.75,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.2
+    },
+    {
+      "prompt": "1x2 1.27 mm pitch, 0.65 mm wall",
+      "expected": {
+        "pins": 2,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": 0.65
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 0.4,
+      "actual": {
+        "pins": 2,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": 0.65,
+        "tail": 2.4,
+        "hole": 0.75,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.4
+    },
+    {
+      "prompt": "40 contacts, dual row, 2.54 mm pitch, 5 mm tail, 1.5 mm wall",
+      "expected": {
+        "pins": 40,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.5,
+        "tail": 5
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 0.18,
+      "actual": {
+        "pins": 40,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.5,
+        "tail": 5.0,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.18
+    },
+    {
+      "prompt": "2 rows with 4 pins, pitch 2.00 mm wall 1.1 mm",
+      "expected": {
+        "pins": 8,
+        "pitch": 2,
+        "wall": 1.1
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 0.21,
+      "actual": {
+        "pins": 8,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 1.1,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.21
+    },
+    {
+      "prompt": "8 pins per row in two rows, unkeyed",
+      "expected": {
+        "pins": 16,
+        "rows": 2,
+        "keyed": false
+      },
+      "interpretation_ms": 0.23,
+      "actual": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": false
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.24
+    },
+    {
+      "prompt": "six pins, single row, 2.54 mm spacing 1.2 mm PCB hole",
+      "expected": {
+        "pins": 6,
+        "rows": 1,
+        "hole": 1.2,
+        "pitch": 2.54
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 0.22,
+      "actual": {
+        "pins": 6,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.2,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.22
+    },
+    {
+      "prompt": "2 by 4, compact 2.00 mm pitch, without a key",
+      "expected": {
+        "pins": 8,
+        "pitch": 2,
+        "keyed": false
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 0.16,
+      "actual": {
+        "pins": 8,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.16
+    },
+    {
+      "prompt": "Pins: 10, 3.5 mm tail, 1.25 mm wall",
+      "expected": {
+        "pins": 10,
+        "tail": 3.5,
+        "wall": 1.25
+      },
+      "interpretation_ms": 0.14,
+      "actual": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.25,
+        "tail": 3.5,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "elapsed_ms": 0.15
+    },
+    {
+      "prompt": "Design a header",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "How many pins? Try \u201c2 \u00d7 8\u201d or \u201c16 pins in two rows\u201d.",
+      "match": true,
+      "elapsed_ms": 0.06
+    },
+    {
+      "prompt": "10 pins or 12 pins",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Conflicting pin count values. Specify just one.",
+      "match": true,
+      "elapsed_ms": 0.06
+    },
+    {
+      "prompt": "2x8 grid, 8 pins",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Conflicting pin count values. Specify just one.",
+      "match": true,
+      "elapsed_ms": 0.05
+    },
+    {
+      "prompt": "2x6 right-angle socket",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Use a vertical shrouded male PCB header. Enter dimensions in mm or mils.",
+      "match": true,
+      "elapsed_ms": 0.04
+    },
+    {
+      "prompt": "8-12 pins",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Resolve the range or alternatives to a single value.",
+      "match": true,
+      "elapsed_ms": 0.07
+    },
+    {
+      "prompt": "8 pins, 2 mm pitch or 2.54 mm pitch",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Conflicting pitch values. Specify just one.",
+      "match": true,
+      "elapsed_ms": 0.06
+    },
+    {
+      "prompt": "9 pins in two rows",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Use 2\u201320 pins per row with an equal number in each row.",
+      "match": true,
+      "elapsed_ms": 0.12
+    },
+    {
+      "prompt": "2x21",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Use 2\u201320 pins per row with an equal number in each row.",
+      "match": true,
+      "elapsed_ms": 0.1
+    },
+    {
+      "prompt": "8 pins at 1.5 mm pitch",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Select a supported pitch of 1.27, 2.00 or 2.54 mm.",
+      "match": true,
+      "elapsed_ms": 0.1
+    },
+    {
+      "prompt": "8 pins, 2.54 mm pitch with 0.8 mm hole",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "For this series use a hole between 1.01 and 2.19 mm.",
+      "match": true,
+      "elapsed_ms": 0.14
+    },
+    {
+      "prompt": "2x4 1.27 mm pitch, 1.1 mm hole",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "For this series use a hole between 0.67 and 0.92 mm.",
+      "match": true,
+      "elapsed_ms": 0.14
+    },
+    {
+      "prompt": "2x8, 0.5 mm wall",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Wall must be 0.65\u20131.50 mm and tail must be 2\u20135 mm.",
+      "match": true,
+      "elapsed_ms": 0.11
+    },
+    {
+      "prompt": "2x2, 12 mm tails",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Wall must be 0.65\u20131.50 mm and tail must be 2\u20135 mm.",
+      "match": true,
+      "elapsed_ms": 0.11
+    },
+    {
+      "prompt": "4 rows of 4 pins",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Choose one or two rows and valid numeric dimensions.",
+      "match": true,
+      "elapsed_ms": 0.11
+    }
+  ],
+  "cases_sha256": "91de43c802105fba81ce0cde0034cfdede1283525b8bb7712b2f6a8119a054d9"
+}

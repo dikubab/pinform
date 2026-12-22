@@ -29,6 +29,55 @@ Eight additional [synthetic prompts](spot-check.json) were written after the fin
 
 The remaining failure was a **false rejection**. Qwen returned a null row count for “ten contacts along one row.” The guard caught the explicit single row and asked for clarification before generating a solid. This sample is too small to estimate production performance.
 
+## Requirement coverage check
+
+A later review found that a correct-looking solid could still ignore part of its brief. “Housing 12 mm tall” and “rated for 10 amps” were dropped in Qwen mode, and rules mode added a keyway to briefs that said “not keyed”. [Coverage checks](../pinform/coverage.py) now account for every number, stop on named features that have no parameter, reject values the brief does not name, and list any other unfamiliar word beside the model.
+
+The [14 requirement briefs](requirements.json) come from that review and guided the fix. The [12 fresh briefs](requirements-fresh.json) were written before the first run of the new code.
+
+| Corpus | Engine | Before | First run | Final |
+| --- | --- | ---: | ---: | ---: |
+| 14 requirement briefs (development) | [Rules](requirements-rules.json) | 10/14 | 14/14 | 14/14 |
+| 14 requirement briefs (development) | [Qwen](requirements-qwen.json) | 8/14 | 14/14 | 14/14 |
+| 12 fresh briefs | [Rules](requirements-fresh-rules.json) | 3/12 | 10/12 | 10/12 |
+| 12 fresh briefs | Qwen: [first](requirements-fresh-qwen-first.json), [final](requirements-fresh-qwen.json) | 2/12 | 8/12 | 9/12 |
+
+“Before” is commit `138ffe6` on the same briefs. Across all 26, that version built 9 wrong parts in Qwen mode and 13 in rules mode without a warning. The final version builds two in each mode, and both show a warning.
+
+One change followed the fresh run. Qwen had filed a “6 mm mating length” under the tail, so each dimension must now be named in the brief. The final fresh score is therefore no longer independent. The three remaining Qwen misses are one false rejection (“must not have a polarisation slot”) and two builds for “glass filled” and “hooks”. Those two still build, with the unused words listed in the app. They count as failures here because the brief asked for something the part does not have.
+
+The original 26, six and eight briefs were rerun with unchanged scores: 26/26, 6/6 and 7/8 with Qwen.
+
+## Claude and Qwen compared
+
+On 22 December 2026, both engines ran once over the same 80 briefs with the same code, instructions and checks. The set is the 66 briefs above plus 14 [head-to-head briefs](head-to-head.json) written after the code was frozen. Reports are in [engines](engines/). The rules were changed after this run, as described below.
+
+| Measure | Claude Opus 5.6 | Qwen3.5 4B |
+| --- | ---: | ---: |
+| Handled correctly, all 80 | 74 | 69 |
+| Handled correctly, 14 new briefs | 9 | 7 |
+| Valid briefs read correctly by the model, before checks | 41/41 | 36/41 |
+| Unsupported briefs still built, all with a warning | 2/39 | 4/39 |
+| Valid briefs refused | 4/41 | 7/41 |
+| Median model response | 1.72 s | 1.25 s |
+| API charge for all 80 | $0.70 | $0 |
+
+Rules alone handled 61 of 80, and 6 of the 14 new briefs. All four valid briefs refused with Claude had been read correctly. The checks rejected “keyway left off”, “4 pins each”, “a 2.54 mm part” and “0.1 inch”. With a stronger model, the rule checks became the weak point, so they were fixed next.
+
+The older 66 briefs and the instructions were developed with Qwen. All briefs are synthetic, each engine ran once, and a difference of two on 14 briefs is too small to rank the models. “Read correctly” gives credit when a model leaves out a value that equals the default. Claude time includes the network. Qwen shared one Mac with parallel CAD builds. The charge uses list prices of $4 and $20 per million input and output tokens.
+
+### After fixing the rule checks
+
+The rules now read “each”, “left off”, inches, number words above sixteen and “a 2.54 mm part”. They fill in a value that the brief states plainly and the model left out. If the model gave a different value, the build still stops.
+
+| Correct | Claude | Qwen | Rules alone |
+| --- | ---: | ---: | ---: |
+| First run, 80 briefs | 74 | 69 | 61 |
+| Same 80 saved answers, fixed rules | 78 | 75 | 64 |
+| [14 new briefs](head-to-head-2.json), live run | 14 | 12 | 9 |
+
+The second row replays saved model answers, with no new model calls, and guided the fix. The new briefs were written while the fix was in progress and were first run after the code was final. With the fixed rules, Claude mode refused 0 of 49 valid briefs and Qwen mode 2. Of 45 unsupported briefs, Claude mode built 2 and Qwen mode 5, all with a warning. The new Claude run cost $0.12. Reports are in [after-fix](after-fix/).
+
 ## Timing and environment
 
 | Metric across the 32 development briefs | Measured value |

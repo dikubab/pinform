@@ -1,0 +1,140 @@
+{
+  "mode": "local",
+  "started_utc": "2026-12-22T21:38:03.558103+00:00",
+  "cad_enabled": false,
+  "valid_matches": 1,
+  "valid_cases": 4,
+  "expected_rejections": 4,
+  "invalid_cases": 4,
+  "false_accepts": 0,
+  "provider_failures": 0,
+  "guarded": 0,
+  "structured_responses": 0,
+  "inference_median_ms": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd": 0,
+  "total": 8,
+  "passed": 5,
+  "retrieval_hits": 0,
+  "retrieval_queries": 0,
+  "cad_builds": 0,
+  "cad_median_ms": null,
+  "cad_p95_ms": null,
+  "cases": [
+    {
+      "prompt": "For a sensor board, use a single row of 7 pins, 2 mm pitch, a 3.6 mm solder tail and no keyway.",
+      "expected": {
+        "pins": 7,
+        "rows": 1,
+        "pitch": 2,
+        "wall": 0.9,
+        "tail": 3.6,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "interpretation_ms": 3.56,
+      "actual": {
+        "pins": 7,
+        "rows": 1,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 3.6,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "sensor"
+      ],
+      "match": true,
+      "elapsed_ms": 3.57
+    },
+    {
+      "prompt": "I need 22 terminals distributed equally over two rows. Use the 100 mil spacing with a center key.",
+      "expected": {
+        "pins": 22,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "stage": "interpretation",
+      "detail": "How many pins? Try \u201c2 \u00d7 8\u201d or \u201c16 pins in two rows\u201d.",
+      "match": false,
+      "elapsed_ms": 0.17
+    },
+    {
+      "prompt": "Vertical shrouded header, 2 x 9, pitch 1.27 mm. Set the hole diameter to 0.80 mm.",
+      "expected": {
+        "pins": 18,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": 0.7,
+        "tail": 2.4,
+        "hole": 0.8,
+        "keyed": true
+      },
+      "stage": "interpretation",
+      "detail": "Name each dimension, for example \u201c2.54 mm pitch\u201d.",
+      "match": false,
+      "elapsed_ms": 0.11
+    },
+    {
+      "prompt": "Can you fit ten contacts along one row? The pitch should be 2.54 mm and the tails should extend 4 mm.",
+      "expected": {
+        "pins": 10,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 4,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "stage": "interpretation",
+      "detail": "Name each dimension, for example \u201c2.54 mm pitch\u201d.",
+      "match": false,
+      "elapsed_ms": 0.11
+    },
+    {
+      "prompt": "I'd like a right angle version with 6 pins.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Use a vertical shrouded male PCB header. Enter dimensions in mm or mils.",
+      "match": true,
+      "elapsed_ms": 0.07
+    },
+    {
+      "prompt": "2x7 header on a 2 mm pitch with 0.65 mm PCB holes",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "For this series use a hole between 0.81 and 1.65 mm.",
+      "match": true,
+      "elapsed_ms": 0.24
+    },
+    {
+      "prompt": "We need 13 pins split between two rows, 1.27 mm pitch.",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Use 2\u201320 pins per row with an equal number in each row.",
+      "match": true,
+      "elapsed_ms": 0.17
+    },
+    {
+      "prompt": "I want a 10-pin header, but our drawing also calls for 16 contacts.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Conflicting pin count values. Specify just one.",
+      "match": true,
+      "elapsed_ms": 0.09
+    }
+  ],
+  "cases_sha256": "ec446b38a5729127b1e4b3eee8ef5f3dba972b1c6e88d9d11a61638e2a7ceb79"
+}

@@ -1,0 +1,438 @@
+{
+  "mode": "local",
+  "started_utc": "2026-12-22T21:36:12.718016+00:00",
+  "cad_enabled": true,
+  "valid_matches": 4,
+  "valid_cases": 8,
+  "expected_rejections": 5,
+  "invalid_cases": 6,
+  "false_accepts": 1,
+  "provider_failures": 0,
+  "guarded": 0,
+  "structured_responses": 0,
+  "inference_median_ms": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd": 0,
+  "total": 14,
+  "passed": 9,
+  "retrieval_hits": 0,
+  "retrieval_queries": 0,
+  "cad_builds": 5,
+  "cad_median_ms": 2780.25,
+  "cad_p95_ms": 2963.14,
+  "cases": [
+    {
+      "prompt": "Need a 2.54 mm header with 2 rows and 20 contacts, polarized.",
+      "expected": {
+        "pins": 20,
+        "rows": 2,
+        "pitch": 2.54,
+        "keyed": true
+      },
+      "interpretation_ms": 3.95,
+      "actual": {
+        "pins": 20,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [],
+      "match": true,
+      "cad_ms": 2928.03,
+      "solids": 21,
+      "checks": [
+        [
+          "Solid integrity",
+          "21 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "a3dc9414e66ed692a53875adb34d83f7f2cbd082d9713452b5317f3d311ac9ff",
+      "elapsed_ms": 2934.32
+    },
+    {
+      "prompt": "Two-row connector, 8 terminals per row, 0.05 inch pitch, no keying slot.",
+      "expected": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 1.27,
+        "keyed": false
+      },
+      "stage": "interpretation",
+      "detail": "How many pins? Try \u201c2 \u00d7 8\u201d or \u201c16 pins in two rows\u201d.",
+      "match": false,
+      "elapsed_ms": 0.46
+    },
+    {
+      "prompt": "Single row of 12, 2 mm pitch, solder tails of 4 mm.",
+      "expected": {
+        "pins": 12,
+        "rows": 1,
+        "pitch": 2,
+        "tail": 4
+      },
+      "stage": "interpretation",
+      "detail": "How many pins? Try \u201c2 \u00d7 8\u201d or \u201c16 pins in two rows\u201d.",
+      "match": false,
+      "elapsed_ms": 0.09
+    },
+    {
+      "prompt": "Make me a 30-way dual-row header, 2.54 mm spacing, and drop the notch.",
+      "expected": {
+        "pins": 30,
+        "rows": 2,
+        "pitch": 2.54,
+        "keyed": false
+      },
+      "interpretation_ms": 0.62,
+      "actual": {
+        "pins": 30,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": false
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "drop"
+      ],
+      "match": true,
+      "cad_ms": 2963.14,
+      "solids": 31,
+      "checks": [
+        [
+          "Solid integrity",
+          "31 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "26132afc67464868985954b743211d4c4d47db1d06dd3b34971e348a2015f0df",
+      "elapsed_ms": 2965.41
+    },
+    {
+      "prompt": "Shrouded header with 5 columns and 2 rows at 2.00 mm pitch.",
+      "expected": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2
+      },
+      "stage": "interpretation",
+      "detail": "How many pins? Try \u201c2 \u00d7 8\u201d or \u201c16 pins in two rows\u201d.",
+      "match": false,
+      "elapsed_ms": 0.25
+    },
+    {
+      "prompt": "I'm after a 24-position part in two rows, pitch 2.54 mm, shroud wall 1.2 mm, holes 1.15 mm.",
+      "expected": {
+        "pins": 24,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.2,
+        "hole": 1.15
+      },
+      "interpretation_ms": 0.44,
+      "actual": {
+        "pins": 24,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.2,
+        "tail": 3.2,
+        "hole": 1.15,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "after"
+      ],
+      "match": true,
+      "cad_ms": 2780.25,
+      "solids": 25,
+      "checks": [
+        [
+          "Solid integrity",
+          "25 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.245 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.39 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "2668877d9adef9e4e609a308f3b3aa43c064bbad0ab7e4b4918be9fcbc10779a",
+      "elapsed_ms": 2782.1
+    },
+    {
+      "prompt": "Twenty contacts in a single line with 100 mil between them.",
+      "expected": {
+        "pins": 20,
+        "rows": 1,
+        "pitch": 2.54
+      },
+      "stage": "interpretation",
+      "detail": "Name each dimension, for example \u201c2.54 mm pitch\u201d.",
+      "match": false,
+      "elapsed_ms": 0.16
+    },
+    {
+      "prompt": "3 pins, one row, 2.54 mm pitch, key not needed.",
+      "expected": {
+        "pins": 3,
+        "rows": 1,
+        "pitch": 2.54,
+        "keyed": false
+      },
+      "interpretation_ms": 0.23,
+      "actual": {
+        "pins": 3,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": false
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "needed"
+      ],
+      "match": true,
+      "cad_ms": 1830.58,
+      "solids": 4,
+      "checks": [
+        [
+          "Solid integrity",
+          "4 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "db4aa188aba319b06777031b6d1a07ffd43c2ef1598e690a78fb8a2cd6b82e3f",
+      "elapsed_ms": 1831.63
+    },
+    {
+      "prompt": "18 pins, two rows, 2.54 mm pitch, snap-in retention clips.",
+      "expected": "interpretation",
+      "interpretation_ms": 0.29,
+      "actual": {
+        "pins": 18,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "Local rules",
+        "input": 0,
+        "output": 0,
+        "usd": 0
+      },
+      "unused": [
+        "snap",
+        "retention",
+        "clips"
+      ],
+      "match": false,
+      "cad_ms": 2516.35,
+      "solids": 19,
+      "checks": [
+        [
+          "Solid integrity",
+          "19 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "658d8a4ab4f4d0cd7cbb6a908b3809b66afca51c6ca7ebb4853cb619d173dd89",
+      "elapsed_ms": 2518.23
+    },
+    {
+      "prompt": "12 pins, two rows, 2 mm pitch, 3 mm stand-off from the board.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Name each dimension, for example \u201c2.54 mm pitch\u201d.",
+      "match": true,
+      "elapsed_ms": 0.19
+    },
+    {
+      "prompt": "16 pins in two rows, 2.54 mm pitch, black housing with a red stripe.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Not built, because these can\u2019t be modeled: colour (\u201cred\u201d). Remove them from the brief or handle them separately.",
+      "match": true,
+      "elapsed_ms": 0.37
+    },
+    {
+      "prompt": "10 pins, two rows, 2.54 mm pitch, pins 3 and 4 shorted together.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Not built, because these can\u2019t be modeled: 3; 4. Remove them from the brief or handle them separately.",
+      "match": true,
+      "elapsed_ms": 0.17
+    },
+    {
+      "prompt": "14 pins, two rows, 3 mm pitch.",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Select a supported pitch of 1.27, 2.00 or 2.54 mm.",
+      "match": true,
+      "elapsed_ms": 0.1
+    },
+    {
+      "prompt": "8 pins, two rows, 2.54 mm pitch, must carry 5 A continuous.",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Not built, because these can\u2019t be modeled: 5. Remove them from the brief or handle them separately.",
+      "match": true,
+      "elapsed_ms": 0.14
+    }
+  ],
+  "cases_sha256": "1b7d0cc7959488570f30ada2f72d2c3e48b6513207469bed094846276d1c2441"
+}
