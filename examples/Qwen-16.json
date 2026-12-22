@@ -1,0 +1,145 @@
+{
+  "prompt": "Design a 16-pin shrouded PCB header with two rows, 2.54 mm pitch, and a centered keyway.",
+  "mode": "ollama",
+  "overrides": {},
+  "parent": 2,
+  "model_brief": "Design a 16-pin shrouded PCB header with two rows, 2.54 mm pitch, and a centered keyway.",
+  "extraction": {
+    "pins": 16,
+    "rows": 2,
+    "pitch": 2.54,
+    "wall": null,
+    "tail": null,
+    "hole": null,
+    "keyed": true,
+    "clarification": null,
+    "pins_per_row": null,
+    "key_phrase": "centered keyway"
+  },
+  "normalized": {
+    "pins": 16,
+    "rows": 2,
+    "pitch": 2.54,
+    "keyed": true
+  },
+  "spec": {
+    "pins": 16,
+    "rows": 2,
+    "pitch": 2.54,
+    "wall": 1.1,
+    "tail": 3.2,
+    "hole": 1.1,
+    "keyed": true
+  },
+  "width": 0.64,
+  "defaults": [
+    "hole",
+    "tail",
+    "wall"
+  ],
+  "evidence": [
+    {
+      "source": "PF-254.md",
+      "page": 1,
+      "sha256": "e5dbf6d262ae3cc85b5bfa6191d21082b298da042a7338161efcdbe8fc5275ac",
+      "text": "Standard contact series Use for 2.54 mm pitch or 100 mil pitch headers. Square contacts are 0.64 mm wide. Use a 1.10 mm nominal finished board hole, a 1.10 mm shroud wall, and a 3.20 mm solder tail.",
+      "score": 1.2519
+    },
+    {
+      "source": "ME-010.md",
+      "page": 1,
+      "sha256": "ca2f06eceabf0db276fa1b5757624d6fec247dc1ce5619730c242828a3f88133",
+      "text": "Housing configuration Vertical through-hole headers use one or two rows, 2 to 20 positions per row. Default to two rows, 2.54 mm pitch and a centered polarization keyway. Use the same pitch along and across rows.",
+      "score": 0.5754
+    },
+    {
+      "source": "QA-014.md",
+      "page": 1,
+      "sha256": "5a85a3c49b8e739d4c4babbbf95bfdd0f9f5de7d2c3e1204775f77055f61cf34",
+      "text": "Fit allowance For nominal board fit, allow at least 0.10 mm diametral clearance over the square contact diagonal and 0.35 mm web between drilled holes. Keep housing walls between 0.65 and 1.50 mm and tails between 2 and 5 mm. Check for solid interference.",
+      "score": 0.6987
+    }
+  ],
+  "hits": [
+    {
+      "source": "ME-010.md",
+      "page": 1,
+      "sha256": "ca2f06eceabf0db276fa1b5757624d6fec247dc1ce5619730c242828a3f88133",
+      "text": "Housing configuration Vertical through-hole headers use one or two rows, 2 to 20 positions per row. Default to two rows, 2.54 mm pitch and a centered polarization keyway. Use the same pitch along and across rows.",
+      "score": 8.9506
+    },
+    {
+      "source": "PF-254.md",
+      "page": 1,
+      "sha256": "e5dbf6d262ae3cc85b5bfa6191d21082b298da042a7338161efcdbe8fc5275ac",
+      "text": "Standard contact series Use for 2.54 mm pitch or 100 mil pitch headers. Square contacts are 0.64 mm wide. Use a 1.10 mm nominal finished board hole, a 1.10 mm shroud wall, and a 3.20 mm solder tail.",
+      "score": 2.024
+    },
+    {
+      "source": "PF-127.md",
+      "page": 1,
+      "sha256": "134c26cb3297711ee7c7568e001996faada1b305a9122ed32e7083509f3aff0f",
+      "text": "Fine contact series Use for 1.27 mm pitch or 50 mil pitch headers. Square contacts are 0.40 mm wide. Use a 0.75 mm nominal finished board hole, a 0.70 mm shroud wall, and a 2.40 mm solder tail.",
+      "score": 1.1465
+    },
+    {
+      "source": "PF-200.md",
+      "page": 1,
+      "sha256": "e4c756f0c99a57e5450e3e6c15dfd00fbc73d844429fd4bf390f91ef473b7172",
+      "text": "Compact contact series Use for 2.00 mm pitch headers. Square contacts are 0.50 mm wide. Use a 0.90 mm nominal finished board hole, a 0.90 mm shroud wall, and a 2.80 mm solder tail.",
+      "score": 1.0578
+    }
+  ],
+  "usage": {
+    "model": "qwen3.5:4b",
+    "input": 559,
+    "output": 53,
+    "usd": 0,
+    "inference_ms": 1462.75,
+    "provider": "ollama",
+    "load_ms": 5.73
+  },
+  "interpretation_ms": 1467.88,
+  "size": [
+    24.3,
+    9.08,
+    12.0
+  ],
+  "volume": 901.614,
+  "checks": [
+    [
+      "Solid integrity",
+      "17 valid solids",
+      "OpenCascade topology validation"
+    ],
+    [
+      "Interference",
+      "0.000 mm³",
+      "Shared volume of housing and contact array"
+    ],
+    [
+      "Hole clearance",
+      "0.195 mm",
+      "Finished drill minus pin diagonal ≥ 0.10 mm"
+    ],
+    [
+      "Board web",
+      "1.44 mm",
+      "Pitch minus hole diameter ≥ 0.35 mm"
+    ],
+    [
+      "Contact spacing",
+      "1.90 mm",
+      "Nominal edge gap between adjacent pins"
+    ],
+    [
+      "STEP round trip",
+      "Verified",
+      "Re-imported topology, count and volume within 1 ppm"
+    ]
+  ],
+  "cad_ms": 3588.49,
+  "rev": 3,
+  "created": "2026-12-22T20:20:17.465905+00:00",
+  "reviews": []
+}

@@ -1,0 +1,10 @@
+[
+  {"prompt":"For a sensor board, use a single row of 7 pins, 2 mm pitch, a 3.6 mm solder tail and no keyway.","want":{"pins":7,"rows":1,"pitch":2,"wall":0.9,"tail":3.6,"hole":0.9,"keyed":false}},
+  {"prompt":"I need 22 terminals distributed equally over two rows. Use the 100 mil spacing with a center key.","want":{"pins":22,"rows":2,"pitch":2.54,"wall":1.1,"tail":3.2,"hole":1.1,"keyed":true}},
+  {"prompt":"Vertical shrouded header, 2 x 9, pitch 1.27 mm. Set the hole diameter to 0.80 mm.","want":{"pins":18,"rows":2,"pitch":1.27,"wall":0.7,"tail":2.4,"hole":0.8,"keyed":true}},
+  {"prompt":"Can you fit ten contacts along one row? The pitch should be 2.54 mm and the tails should extend 4 mm.","want":{"pins":10,"rows":1,"pitch":2.54,"wall":1.1,"tail":4,"hole":1.1,"keyed":true}},
+  {"prompt":"I'd like a right angle version with 6 pins.","error":"interpretation"},
+  {"prompt":"2x7 header on a 2 mm pitch with 0.65 mm PCB holes","error":"constraints"},
+  {"prompt":"We need 13 pins split between two rows, 1.27 mm pitch.","error":"constraints"},
+  {"prompt":"I want a 10-pin header, but our drawing also calls for 16 contacts.","error":"interpretation"}
+]

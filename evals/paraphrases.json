@@ -1,0 +1,8 @@
+[
+  {"prompt":"Arrange fourteen terminals in two parallel rows on 2.00 mm centers, with no keyway.","want":{"pins":14,"rows":2,"pitch":2,"wall":0.9,"tail":2.8,"hole":0.9,"keyed":false}},
+  {"prompt":"Place a dozen terminals in a single line at 2.54 mm pitch.","want":{"pins":12,"rows":1,"pitch":2.54,"wall":1.1,"tail":3.2,"hole":1.1,"keyed":true}},
+  {"prompt":"Use two rows, each carrying five terminals. Leave out the polarization notch. Pitch is 2 mm.","want":{"pins":10,"rows":2,"pitch":2,"wall":0.9,"tail":2.8,"hole":0.9,"keyed":false}},
+  {"prompt":"I need eighteen electrical connections split evenly between two rows at 100 mil pitch.","want":{"pins":18,"rows":2,"pitch":2.54,"wall":1.1,"tail":3.2,"hole":1.1,"keyed":true}},
+  {"prompt":"Eight terminals in a single line, spaced 1.27 mm apart, with 2.5 mm solder tails.","want":{"pins":8,"rows":1,"pitch":1.27,"wall":0.7,"tail":2.5,"hole":0.75,"keyed":true}},
+  {"prompt":"Make a header with 14 terminals across two rows and a centered keyway. Pitch 2.54 mm.","want":{"pins":14,"rows":2,"pitch":2.54,"wall":1.1,"tail":3.2,"hole":1.1,"keyed":true}}
+]

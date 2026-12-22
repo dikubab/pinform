@@ -1,0 +1,35 @@
+# Run data, private references and credentials
+.pinform/
+.env*
+!.env.example
+*.pem
+*.key
+*.log
+report.json
+library/*
+!library/ME-010.md
+!library/PF-127.md
+!library/PF-200.md
+!library/PF-254.md
+!library/QA-014.md
+!library/lab/
+library/lab/*
+!library/lab/LAB-01.txt
+*.step
+*.stp
+*.stl
+!examples/*.step
+
+# Dependencies, generated frontend and developer caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+node_modules/
+web/dist/
+.vscode/
+.idea/

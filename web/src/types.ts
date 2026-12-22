@@ -1,0 +1,40 @@
+export type Spec = {
+  pins: number;
+  rows: number;
+  pitch: number;
+  wall: number;
+  tail: number;
+  hole: number;
+  keyed: boolean;
+};
+export type MeshData = { vertices: number[]; indices: number[] };
+export type Doc = {
+  source: string;
+  page: number;
+  text: string;
+  score: number;
+  sha256: string;
+};
+export type Review = { decision: string; note: string; created: string };
+export type Model = {
+  prompt: string;
+  mode: string;
+  rev: number;
+  parent: number | null;
+  created: string;
+  spec: Spec;
+  width: number;
+  geometry: { body: MeshData; pin: MeshData; grid: [number, number][] };
+  size: number[];
+  volume: number;
+  checks: string[][];
+  defaults: string[];
+  evidence: Doc[];
+  hits: Doc[];
+  reviews: Review[];
+  overrides: Partial<Spec>;
+  interpretation_ms: number;
+  cad_ms: number;
+  extraction?: Record<string, unknown> | null;
+  usage: { model: string; usd: number | null; input: number; output: number };
+};

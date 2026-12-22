@@ -1,0 +1,1548 @@
+{
+  "mode": "ollama",
+  "started_utc": "2026-12-22T20:17:02.416527+00:00",
+  "cad_enabled": true,
+  "valid_matches": 12,
+  "valid_cases": 12,
+  "expected_rejections": 14,
+  "invalid_cases": 14,
+  "false_accepts": 0,
+  "provider_failures": 0,
+  "guarded": 5,
+  "structured_responses": 26,
+  "inference_median_ms": 962.48,
+  "input_tokens": 13797,
+  "output_tokens": 1289,
+  "total": 26,
+  "passed": 26,
+  "retrieval_hits": 10,
+  "retrieval_queries": 10,
+  "cad_builds": 12,
+  "cad_median_ms": 2249.19,
+  "cad_p95_ms": 3956.86,
+  "cases": [
+    {
+      "prompt": "Design a 16-pin shrouded PCB header with two rows, 2.54 mm pitch, and a centered keyway.",
+      "expected": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "keyed": true,
+        "hole": 1.1,
+        "tail": 3.2,
+        "wall": 1.1
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 1008.96,
+      "actual": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 559,
+        "output": 53,
+        "usd": 0,
+        "inference_ms": 1004.86,
+        "provider": "ollama",
+        "load_ms": 0.5
+      },
+      "match": true,
+      "cad_ms": 2439.97,
+      "solids": 17,
+      "checks": [
+        [
+          "Solid integrity",
+          "17 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "57ebaa4296f1844ccd2e5fb44a61f5e201d00287d5f3a1126950a9c1c89fdbab",
+      "model_brief": "Design a 16-pin shrouded PCB header with two rows, 2.54 mm pitch, and a centered keyway.",
+      "extraction": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": true,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": "centered keyway"
+      },
+      "normalized": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "keyed": true
+      },
+      "guard": "passed",
+      "elapsed_ms": 3450.81
+    },
+    {
+      "prompt": "Create a compact 2 \u00d7 5 header with 2 mm pitch, 3 mm tails and no keyway.",
+      "expected": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2,
+        "tail": 3,
+        "keyed": false,
+        "hole": 0.9,
+        "wall": 0.9
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 972.04,
+      "actual": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 3.0,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 542,
+        "output": 52,
+        "usd": 0,
+        "inference_ms": 971.49,
+        "provider": "ollama",
+        "load_ms": 0.57
+      },
+      "match": true,
+      "cad_ms": 2118.9,
+      "solids": 11,
+      "checks": [
+        [
+          "Solid integrity",
+          "11 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.193 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.10 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.50 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "08b544396e2cddc707f216d0306790416507f3e7a6dcb85501017363f5d55895",
+      "model_brief": "Create a compact (rows=2, pins_per_row=5) header with 2 mm pitch, 3 mm tails and no keyway.",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": null,
+        "tail": 3.0,
+        "hole": null,
+        "keyed": false,
+        "clarification": null,
+        "pins_per_row": 5,
+        "key_phrase": "no keyway"
+      },
+      "normalized": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2.0,
+        "tail": 3.0,
+        "keyed": false
+      },
+      "guard": "passed",
+      "elapsed_ms": 3091.91
+    },
+    {
+      "prompt": "Make a 12-pin single-row vertical header at 1.27 mm pitch with a center keyway.",
+      "expected": {
+        "pins": 12,
+        "rows": 1,
+        "pitch": 1.27,
+        "keyed": true,
+        "hole": 0.75,
+        "wall": 0.7,
+        "tail": 2.4
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 931.54,
+      "actual": {
+        "pins": 12,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": 0.7,
+        "tail": 2.4,
+        "hole": 0.75,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 543,
+        "output": 52,
+        "usd": 0,
+        "inference_ms": 931.02,
+        "provider": "ollama",
+        "load_ms": 0.39
+      },
+      "match": true,
+      "cad_ms": 2297.38,
+      "solids": 13,
+      "checks": [
+        [
+          "Solid integrity",
+          "13 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.184 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "0.52 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "0.87 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "00f3503af8f7a3deca4c137c41e5b5b82b9d1e0ce429a0eb15e240d2560abda7",
+      "model_brief": "Make a 12-pin single-row vertical header at 1.27 mm pitch with a center keyway.",
+      "extraction": {
+        "pins": 12,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": true,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": "center keyway"
+      },
+      "normalized": {
+        "pins": 12,
+        "rows": 1,
+        "pitch": 1.27,
+        "keyed": true
+      },
+      "guard": "passed",
+      "elapsed_ms": 3230.55
+    },
+    {
+      "prompt": "Two rows of eight contacts. 100 mil pitch.",
+      "expected": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 892.86,
+      "actual": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 543,
+        "output": 50,
+        "usd": 0,
+        "inference_ms": 892.05,
+        "provider": "ollama",
+        "load_ms": 0.44
+      },
+      "match": true,
+      "cad_ms": 2482.38,
+      "solids": 17,
+      "checks": [
+        [
+          "Solid integrity",
+          "17 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "ea316e0ba3a562daddc854960fa8f591139174a2e82643c3d14b638f19d00876",
+      "model_brief": "Two rows of eight contacts. 100 mil pitch.",
+      "extraction": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 8,
+        "key_phrase": null
+      },
+      "normalized": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54
+      },
+      "guard": "passed",
+      "elapsed_ms": 3377.14
+    },
+    {
+      "prompt": "2x3 header with 50 mil pitch and 2 mm tails",
+      "expected": {
+        "pins": 6,
+        "rows": 2,
+        "pitch": 1.27,
+        "tail": 2
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 1007.5,
+      "actual": {
+        "pins": 6,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": 0.7,
+        "tail": 2.0,
+        "hole": 0.75,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 542,
+        "output": 51,
+        "usd": 0,
+        "inference_ms": 1006.79,
+        "provider": "ollama",
+        "load_ms": 0.37
+      },
+      "match": true,
+      "cad_ms": 1655.9,
+      "solids": 7,
+      "checks": [
+        [
+          "Solid integrity",
+          "7 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.184 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "0.52 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "0.87 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "d589292e1b27779acf9afe42ac7f4d81ef64763cb67c9bf3367e68cb393c08c2",
+      "model_brief": "(rows=2, pins_per_row=3) header with 50 mil pitch and 2 mm tails",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": null,
+        "tail": 2.0,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 3,
+        "key_phrase": null
+      },
+      "normalized": {
+        "pins": 6,
+        "rows": 2,
+        "pitch": 1.27,
+        "tail": 2.0
+      },
+      "guard": "passed",
+      "elapsed_ms": 2664.33
+    },
+    {
+      "prompt": "1x2 1.27 mm pitch, 0.65 mm wall",
+      "expected": {
+        "pins": 2,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": 0.65
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 1039.6,
+      "actual": {
+        "pins": 2,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": 0.65,
+        "tail": 2.4,
+        "hole": 0.75,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 545,
+        "output": 52,
+        "usd": 0,
+        "inference_ms": 1039.09,
+        "provider": "ollama",
+        "load_ms": 2.11
+      },
+      "match": true,
+      "cad_ms": 1478.47,
+      "solids": 3,
+      "checks": [
+        [
+          "Solid integrity",
+          "3 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.184 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "0.52 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "0.87 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "c97daf5df0ea8cb973800daa9ae09ce248d2ceff11a635cd50f862aeac0bed85",
+      "model_brief": "(rows=1, pins_per_row=2) 1.27 mm pitch, 0.65 mm wall",
+      "extraction": {
+        "pins": null,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": 0.65,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 2,
+        "key_phrase": null
+      },
+      "normalized": {
+        "pins": 2,
+        "rows": 1,
+        "pitch": 1.27,
+        "wall": 0.65
+      },
+      "guard": "passed",
+      "elapsed_ms": 2519.12
+    },
+    {
+      "prompt": "40 contacts, dual row, 2.54 mm pitch, 5 mm tail, 1.5 mm wall",
+      "expected": {
+        "pins": 40,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.5,
+        "tail": 5
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 1110.8,
+      "actual": {
+        "pins": 40,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.5,
+        "tail": 5.0,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 557,
+        "output": 54,
+        "usd": 0,
+        "inference_ms": 1110.11,
+        "provider": "ollama",
+        "load_ms": 0.67
+      },
+      "match": true,
+      "cad_ms": 3956.86,
+      "solids": 41,
+      "checks": [
+        [
+          "Solid integrity",
+          "41 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "6d8d7a0a07b88df7f293e025ee3bb492efe0b420e01364c69cc01b704fe1613f",
+      "model_brief": "40 contacts, dual row, 2.54 mm pitch, 5 mm tail, 1.5 mm wall",
+      "extraction": {
+        "pins": 40,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.5,
+        "tail": 5.0,
+        "hole": null,
+        "keyed": false,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "normalized": {
+        "pins": 40,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.5,
+        "tail": 5.0
+      },
+      "guard": "passed",
+      "elapsed_ms": 5071.17
+    },
+    {
+      "prompt": "2 rows with 4 pins, pitch 2.00 mm wall 1.1 mm",
+      "expected": {
+        "pins": 8,
+        "pitch": 2,
+        "wall": 1.1
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 1029.41,
+      "actual": {
+        "pins": 8,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 1.1,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 554,
+        "output": 50,
+        "usd": 0,
+        "inference_ms": 1028.86,
+        "provider": "ollama",
+        "load_ms": 0.65
+      },
+      "match": true,
+      "cad_ms": 2471.95,
+      "solids": 9,
+      "checks": [
+        [
+          "Solid integrity",
+          "9 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.193 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.10 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.50 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "9fc5e62a96cd16979996bbfe52c4b2c36b2e6430ca63db59202c062fc2912617",
+      "model_brief": "(rows=2, pins_per_row=4), pitch 2.00 mm wall 1.1 mm",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 1.1,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 4,
+        "key_phrase": null
+      },
+      "normalized": {
+        "pins": 8,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 1.1
+      },
+      "guard": "passed",
+      "elapsed_ms": 3502.33
+    },
+    {
+      "prompt": "8 pins per row in two rows, unkeyed",
+      "expected": {
+        "pins": 16,
+        "rows": 2,
+        "keyed": false
+      },
+      "interpretation_ms": 899.73,
+      "actual": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.1,
+        "keyed": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 496,
+        "output": 49,
+        "usd": 0,
+        "inference_ms": 899.12,
+        "provider": "ollama",
+        "load_ms": 0.63
+      },
+      "match": true,
+      "cad_ms": 2414.48,
+      "solids": 17,
+      "checks": [
+        [
+          "Solid integrity",
+          "17 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "a9e118c976f5a77ad24c9e668f5bdec9ea76553017a15b9dc50bd124965538ad",
+      "model_brief": "8 pins per row in two rows, unkeyed",
+      "extraction": {
+        "pins": 16,
+        "rows": 2,
+        "pitch": null,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": false,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": "unkeyed"
+      },
+      "normalized": {
+        "pins": 16,
+        "rows": 2,
+        "keyed": false
+      },
+      "guard": "passed",
+      "elapsed_ms": 3315.34
+    },
+    {
+      "prompt": "six pins, single row, 2.54 mm spacing 1.2 mm PCB hole",
+      "expected": {
+        "pins": 6,
+        "rows": 1,
+        "hole": 1.2,
+        "pitch": 2.54
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 1007.02,
+      "actual": {
+        "pins": 6,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": 1.1,
+        "tail": 3.2,
+        "hole": 1.2,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 551,
+        "output": 51,
+        "usd": 0,
+        "inference_ms": 1006.38,
+        "provider": "ollama",
+        "load_ms": 0.74
+      },
+      "match": true,
+      "cad_ms": 2085.76,
+      "solids": 7,
+      "checks": [
+        [
+          "Solid integrity",
+          "7 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.295 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.34 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "88cbc9fa65918749089693110d430592c5dec524ff74e47b79fd3bb7b7a97bbe",
+      "model_brief": "six pins, single row, 2.54 mm spacing 1.2 mm PCB hole",
+      "extraction": {
+        "pins": 6,
+        "rows": 1,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": 1.2,
+        "keyed": false,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": "null"
+      },
+      "normalized": {
+        "pins": 6,
+        "rows": 1,
+        "pitch": 2.54,
+        "hole": 1.2
+      },
+      "guard": "passed",
+      "elapsed_ms": 3093.82
+    },
+    {
+      "prompt": "2 by 4, compact 2.00 mm pitch, without a key",
+      "expected": {
+        "pins": 8,
+        "pitch": 2,
+        "keyed": false
+      },
+      "hit_at_3": true,
+      "interpretation_ms": 991.01,
+      "actual": {
+        "pins": 8,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": 0.9,
+        "tail": 2.8,
+        "hole": 0.9,
+        "keyed": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 553,
+        "output": 50,
+        "usd": 0,
+        "inference_ms": 990.48,
+        "provider": "ollama",
+        "load_ms": 0.51
+      },
+      "match": true,
+      "cad_ms": 2073.96,
+      "solids": 9,
+      "checks": [
+        [
+          "Solid integrity",
+          "9 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.193 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.10 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.50 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "0d4152de1fd5690097973f3dc0768a74803501e846be186e078db6044f5e11bc",
+      "model_brief": "(rows=2, pins_per_row=4), compact 2.00 mm pitch, without a key",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": 2.0,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": false,
+        "clarification": null,
+        "pins_per_row": 4,
+        "key_phrase": "without a key"
+      },
+      "normalized": {
+        "pins": 8,
+        "rows": 2,
+        "pitch": 2.0,
+        "keyed": false
+      },
+      "guard": "passed",
+      "elapsed_ms": 3066.27
+    },
+    {
+      "prompt": "Pins: 10, 3.5 mm tail, 1.25 mm wall",
+      "expected": {
+        "pins": 10,
+        "tail": 3.5,
+        "wall": 1.25
+      },
+      "interpretation_ms": 1019.58,
+      "actual": {
+        "pins": 10,
+        "rows": 2,
+        "pitch": 2.54,
+        "wall": 1.25,
+        "tail": 3.5,
+        "hole": 1.1,
+        "keyed": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 552,
+        "output": 52,
+        "usd": 0,
+        "inference_ms": 1018.84,
+        "provider": "ollama",
+        "load_ms": 0.39
+      },
+      "match": true,
+      "cad_ms": 2201.0,
+      "solids": 11,
+      "checks": [
+        [
+          "Solid integrity",
+          "11 valid solids",
+          "OpenCascade topology validation"
+        ],
+        [
+          "Interference",
+          "0.000 mm\u00b3",
+          "Shared volume of housing and contact array"
+        ],
+        [
+          "Hole clearance",
+          "0.195 mm",
+          "Finished drill minus pin diagonal \u2265 0.10 mm"
+        ],
+        [
+          "Board web",
+          "1.44 mm",
+          "Pitch minus hole diameter \u2265 0.35 mm"
+        ],
+        [
+          "Contact spacing",
+          "1.90 mm",
+          "Nominal edge gap between adjacent pins"
+        ],
+        [
+          "STEP round trip",
+          "Verified",
+          "Re-imported topology, count and volume within 1 ppm"
+        ]
+      ],
+      "step_sha256": "63a4c59b35c5610184ae88e1f8460310c1ce8808eaad1126fc08b484ef1df621",
+      "model_brief": "Pins: 10, 3.5 mm tail, 1.25 mm wall",
+      "extraction": {
+        "pins": 10,
+        "rows": null,
+        "pitch": null,
+        "wall": 1.25,
+        "tail": 3.5,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "normalized": {
+        "pins": 10,
+        "wall": 1.25,
+        "tail": 3.5
+      },
+      "guard": "passed",
+      "elapsed_ms": 3222.08
+    },
+    {
+      "prompt": "Design a header",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "How many pins? Try \u201c2 \u00d7 8\u201d or \u201c16 pins in two rows\u201d.",
+      "match": true,
+      "model_brief": "Design a header",
+      "extraction": {
+        "pins": null,
+        "rows": null,
+        "pitch": null,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 534,
+        "output": 55,
+        "usd": 0,
+        "inference_ms": 963.39,
+        "provider": "ollama",
+        "load_ms": 0.5
+      },
+      "normalized": {},
+      "guard": "passed",
+      "elapsed_ms": 963.81
+    },
+    {
+      "prompt": "10 pins or 12 pins",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Conflicting pin count values. Specify just one.",
+      "match": true,
+      "model_brief": "10 pins or 12 pins",
+      "extraction": {
+        "pins": null,
+        "rows": null,
+        "pitch": null,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 528,
+        "output": 46,
+        "usd": 0,
+        "inference_ms": 865.21,
+        "provider": "ollama",
+        "load_ms": 0.34
+      },
+      "normalized": {},
+      "guard": "blocked",
+      "elapsed_ms": 865.63
+    },
+    {
+      "prompt": "2x8 grid, 8 pins",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Conflicting pin count values. Specify just one.",
+      "match": true,
+      "model_brief": "(rows=2, pins_per_row=8) grid, 8 pins",
+      "extraction": {
+        "pins": 8,
+        "rows": 2,
+        "pitch": null,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": "null"
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 500,
+        "output": 46,
+        "usd": 0,
+        "inference_ms": 897.96,
+        "provider": "ollama",
+        "load_ms": 0.33
+      },
+      "normalized": {
+        "pins": 8,
+        "rows": 2
+      },
+      "guard": "blocked",
+      "elapsed_ms": 898.36
+    },
+    {
+      "prompt": "2x6 right-angle socket",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Use a vertical shrouded male PCB header. Enter dimensions in mm or mils.",
+      "match": true,
+      "model_brief": "(rows=2, pins_per_row=6) right-angle socket",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": null,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 6,
+        "key_phrase": "right-angle socket"
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 498,
+        "output": 48,
+        "usd": 0,
+        "inference_ms": 851.4,
+        "provider": "ollama",
+        "load_ms": 0.49
+      },
+      "normalized": {
+        "pins": 12,
+        "rows": 2
+      },
+      "guard": "blocked",
+      "elapsed_ms": 851.77
+    },
+    {
+      "prompt": "8-12 pins",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Resolve the range or alternatives to a single value.",
+      "match": true,
+      "model_brief": "8-12 pins",
+      "extraction": {
+        "pins": null,
+        "rows": null,
+        "pitch": null,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 508,
+        "output": 46,
+        "usd": 0,
+        "inference_ms": 820.95,
+        "provider": "ollama",
+        "load_ms": 0.33
+      },
+      "normalized": {},
+      "guard": "blocked",
+      "elapsed_ms": 821.42
+    },
+    {
+      "prompt": "8 pins, 2 mm pitch or 2.54 mm pitch",
+      "expected": "interpretation",
+      "stage": "interpretation",
+      "detail": "Conflicting pitch values. Specify just one.",
+      "match": true,
+      "model_brief": "8 pins, 2 mm pitch or 2.54 mm pitch",
+      "extraction": {
+        "pins": 8,
+        "rows": null,
+        "pitch": 2.0,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 535,
+        "output": 48,
+        "usd": 0,
+        "inference_ms": 908.06,
+        "provider": "ollama",
+        "load_ms": 0.69
+      },
+      "normalized": {
+        "pins": 8,
+        "pitch": 2.0
+      },
+      "guard": "blocked",
+      "elapsed_ms": 909.01
+    },
+    {
+      "prompt": "9 pins in two rows",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Use 2\u201320 pins per row with an equal number in each row.",
+      "match": true,
+      "model_brief": "9 pins in two rows",
+      "extraction": {
+        "pins": 9,
+        "rows": 2,
+        "pitch": null,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 490,
+        "output": 46,
+        "usd": 0,
+        "inference_ms": 811.75,
+        "provider": "ollama",
+        "load_ms": 0.53
+      },
+      "normalized": {
+        "pins": 9,
+        "rows": 2
+      },
+      "guard": "passed",
+      "elapsed_ms": 812.83
+    },
+    {
+      "prompt": "2x21",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Use 2\u201320 pins per row with an equal number in each row.",
+      "match": true,
+      "model_brief": "(rows=2, pins_per_row=21)",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": null,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 21,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 495,
+        "output": 47,
+        "usd": 0,
+        "inference_ms": 842.77,
+        "provider": "ollama",
+        "load_ms": 0.66
+      },
+      "normalized": {
+        "pins": 42,
+        "rows": 2
+      },
+      "guard": "passed",
+      "elapsed_ms": 843.63
+    },
+    {
+      "prompt": "8 pins at 1.5 mm pitch",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Select a supported pitch of 1.27, 2.00 or 2.54 mm.",
+      "match": true,
+      "model_brief": "8 pins at 1.5 mm pitch",
+      "extraction": {
+        "pins": 8,
+        "rows": null,
+        "pitch": 1.5,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 529,
+        "output": 48,
+        "usd": 0,
+        "inference_ms": 961.57,
+        "provider": "ollama",
+        "load_ms": 0.38
+      },
+      "normalized": {
+        "pins": 8,
+        "pitch": 1.5
+      },
+      "guard": "passed",
+      "elapsed_ms": 961.98
+    },
+    {
+      "prompt": "8 pins, 2.54 mm pitch with 0.8 mm hole",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "For this series use a hole between 1.01 and 2.19 mm.",
+      "match": true,
+      "model_brief": "8 pins, 2.54 mm pitch with 0.8 mm hole",
+      "extraction": {
+        "pins": 8,
+        "rows": null,
+        "pitch": 2.54,
+        "wall": null,
+        "tail": null,
+        "hole": 0.8,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": null,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 548,
+        "output": 51,
+        "usd": 0,
+        "inference_ms": 1067.74,
+        "provider": "ollama",
+        "load_ms": 0.54
+      },
+      "normalized": {
+        "pins": 8,
+        "pitch": 2.54,
+        "hole": 0.8
+      },
+      "guard": "passed",
+      "elapsed_ms": 1068.24
+    },
+    {
+      "prompt": "2x4 1.27 mm pitch, 1.1 mm hole",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "For this series use a hole between 0.67 and 0.92 mm.",
+      "match": true,
+      "model_brief": "(rows=2, pins_per_row=4) 1.27 mm pitch, 1.1 mm hole",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": 1.27,
+        "wall": null,
+        "tail": null,
+        "hole": 1.1,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 4,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 544,
+        "output": 51,
+        "usd": 0,
+        "inference_ms": 1042.32,
+        "provider": "ollama",
+        "load_ms": 0.45
+      },
+      "normalized": {
+        "pins": 8,
+        "rows": 2,
+        "pitch": 1.27,
+        "hole": 1.1
+      },
+      "guard": "passed",
+      "elapsed_ms": 1042.8
+    },
+    {
+      "prompt": "2x8, 0.5 mm wall",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Wall must be 0.65\u20131.50 mm and tail must be 2\u20135 mm.",
+      "match": true,
+      "model_brief": "(rows=2, pins_per_row=8), 0.5 mm wall",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": null,
+        "wall": 0.5,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 8,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 529,
+        "output": 48,
+        "usd": 0,
+        "inference_ms": 925.95,
+        "provider": "ollama",
+        "load_ms": 0.36
+      },
+      "normalized": {
+        "pins": 16,
+        "rows": 2,
+        "wall": 0.5
+      },
+      "guard": "passed",
+      "elapsed_ms": 926.47
+    },
+    {
+      "prompt": "2x2, 12 mm tails",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Wall must be 0.65\u20131.50 mm and tail must be 2\u20135 mm.",
+      "match": true,
+      "model_brief": "(rows=2, pins_per_row=2), 12 mm tails",
+      "extraction": {
+        "pins": null,
+        "rows": 2,
+        "pitch": null,
+        "wall": null,
+        "tail": 12.0,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 2,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 528,
+        "output": 47,
+        "usd": 0,
+        "inference_ms": 978.83,
+        "provider": "ollama",
+        "load_ms": 0.38
+      },
+      "normalized": {
+        "pins": 4,
+        "rows": 2,
+        "tail": 12.0
+      },
+      "guard": "passed",
+      "elapsed_ms": 979.96
+    },
+    {
+      "prompt": "4 rows of 4 pins",
+      "expected": "constraints",
+      "stage": "constraints",
+      "detail": "Choose one or two rows and valid numeric dimensions.",
+      "match": true,
+      "model_brief": "(rows=4, pins_per_row=4)",
+      "extraction": {
+        "pins": null,
+        "rows": 4,
+        "pitch": null,
+        "wall": null,
+        "tail": null,
+        "hole": null,
+        "keyed": null,
+        "clarification": null,
+        "pins_per_row": 4,
+        "key_phrase": null
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "input": 494,
+        "output": 46,
+        "usd": 0,
+        "inference_ms": 955.47,
+        "provider": "ollama",
+        "load_ms": 0.69
+      },
+      "normalized": {
+        "pins": 16,
+        "rows": 4
+      },
+      "guard": "passed",
+      "elapsed_ms": 956.58
+    }
+  ],
+  "cases_sha256": "91de43c802105fba81ce0cde0034cfdede1283525b8bb7712b2f6a8119a054d9",
+  "model": "qwen3.5:4b",
+  "instructions_sha256": "3ed58e5a0312c461d82db0526463b1aa4719a0f8dbc61f4789b49fe278c08f5b"
+}

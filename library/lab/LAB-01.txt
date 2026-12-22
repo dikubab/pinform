@@ -1,0 +1,1 @@
+Prototype fixture, synthetic restricted note. Fixture amber uses an 8 pin dual row 2.00 mm header. Verify the index mark against a physical sample.
